@@ -2,9 +2,9 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-  <!-- iOS PWA / Home Screen Meta Tags -->
+  <!-- iOS PWA / Add to Home Screen Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DailyPulse" />
@@ -12,29 +12,29 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#000000" id="theme-color-meta" />
 
-  <title>DailyPulse — Daily Budget Tracker</title>
+  <title>DailyPulse v4 — Daily &amp; Monthly Budget Tracker</title>
 
   <style>
     /* =====================================================================
-       DESIGN TOKENS — Native iOS Dark (Default) & Light Themes
+       1. DESIGN TOKENS — Native iOS Dark (Default) & Light Mode
        ===================================================================== */
     :root {
       color-scheme: light;
       --bg-page: #F2F2F7;
       --bg-card: #FFFFFF;
-      --bg-secondary: #EFEFF4;
-      --bg-tertiary: #E5E5EA;
+      --bg-elevated: #F2F2F7;
+      --bg-secondary: #E5E5EA;
       --bg-glass: rgba(242, 242, 247, 0.84);
       --bg-desktop: radial-gradient(circle at 20% 0%, #E5E7EB 0%, #D1D5DB 100%);
-      --bezel-color: #1C1C1E;
 
       --text-primary: #000000;
-      --text-secondary: #6C6C70;
+      --text-secondary: #636366;
       --text-muted: #8E8E93;
 
       --border-subtle: rgba(0, 0, 0, 0.08);
       --border-strong: rgba(0, 0, 0, 0.14);
       --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-shell: 0 24px 64px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
 
       --ios-blue: #007AFF;
       --ios-blue-soft: rgba(0, 122, 255, 0.12);
@@ -51,26 +51,26 @@
       --radius-md: 14px;
       --radius-sm: 10px;
       --radius-pill: 999px;
-      --font-ios: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+      --font-ios: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
     }
 
     html.dark {
       color-scheme: dark;
       --bg-page: #000000;
       --bg-card: #1C1C1E;
-      --bg-secondary: #2C2C2E;
-      --bg-tertiary: #3A3A3C;
-      --bg-glass: rgba(28, 28, 30, 0.80);
-      --bg-desktop: radial-gradient(circle at 20% 0%, #1C1C24 0%, #09090C 55%, #000000 100%);
-      --bezel-color: #2C2C2E;
+      --bg-elevated: #2C2C2E;
+      --bg-secondary: #3A3A3C;
+      --bg-glass: rgba(28, 28, 30, 0.82);
+      --bg-desktop: radial-gradient(circle at 20% 0%, #1C1C24 0%, #09090C 58%, #000000 100%);
 
       --text-primary: #FFFFFF;
       --text-secondary: #AEAEB2;
       --text-muted: #8E8E93;
 
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.15);
-      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-shell: 0 32px 84px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.12);
 
       --ios-blue: #0A84FF;
       --ios-blue-soft: rgba(10, 132, 255, 0.18);
@@ -85,7 +85,7 @@
     }
 
     /* =====================================================================
-       BASE RESET & MOBILE VIEWPORT
+       2. RESET & BASE STYLES
        ===================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -95,7 +95,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
+      min-height: 100%;
       width: 100%;
       font-family: var(--font-ios);
       background-color: var(--bg-page);
@@ -119,7 +119,7 @@
     }
 
     button:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
 
     .tabular-nums {
@@ -131,121 +131,60 @@
     }
 
     /* =====================================================================
-       RESPONSIVE SHELL (Edge-to-edge on iPhone, Centered Frame on Desktop)
+       3. RESPONSIVE APP SHELL (Edge-to-Edge Mobile, Centered 440px Desktop)
        ===================================================================== */
     .desktop-shell {
       min-height: 100vh;
       min-height: 100dvh;
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background: var(--bg-page);
+      display: flex;
+      justify-content: center;
     }
 
-    .app-frame {
-      position: relative;
+    .app-container {
       width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      background-color: var(--bg-page);
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg-page);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-    }
-
-    .ios-status-bar,
-    .ios-home-indicator {
-      display: none;
+      position: relative;
+      overflow-x: hidden;
     }
 
     @media (min-width: 640px) {
       .desktop-shell {
         background: var(--bg-desktop);
         padding: 24px 16px;
+        align-items: flex-start;
       }
 
-      .app-frame {
-        width: 412px;
-        height: 852px;
-        max-height: 92vh;
-        border-radius: 50px;
-        border: 10px solid var(--bezel-color);
-        box-shadow: 0 32px 84px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.12);
-      }
-
-      .ios-status-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 12px 26px 4px;
-        font-size: 12px;
-        font-weight: 600;
-        flex-shrink: 0;
-        user-select: none;
-      }
-
-      .dynamic-island {
-        width: 108px;
-        height: 24px;
-        background: #000000;
-        border-radius: 999px;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        padding: 0 10px;
-      }
-
-      .dynamic-island-lens {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #1B1B2F;
-        border: 1px solid rgba(94, 92, 230, 0.35);
-      }
-
-      .status-icons {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-
-      .ios-home-indicator {
-        display: flex;
-        justify-content: center;
-        padding: 6px 0 8px;
-        background: var(--bg-page);
-        flex-shrink: 0;
-      }
-
-      .ios-home-bar {
-        width: 128px;
-        height: 4px;
-        border-radius: 999px;
-        background: var(--text-muted);
-        opacity: 0.35;
+      .app-container {
+        max-width: 440px;
+        min-height: calc(100vh - 48px);
+        border-radius: 36px;
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-shell);
+        overflow: hidden;
       }
     }
 
     /* =====================================================================
-       STICKY GLASS HEADER & DATE BAR
+       4. STICKY GLASSMORPHIC HEADER & TOP MODE SWITCHER
        ===================================================================== */
     .app-header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       background: var(--bg-glass);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-subtle);
       padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px;
-      flex-shrink: 0;
-    }
-
-    @media (min-width: 640px) {
-      .app-header {
-        padding-top: 8px;
-      }
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
     }
 
     .header-top {
@@ -255,34 +194,48 @@
       gap: 10px;
     }
 
-    .brand-eyebrow {
-      margin: 0;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     .brand-title {
       margin: 0;
       font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--ios-blue-soft);
+      color: var(--ios-blue);
+      border: 1px solid rgba(10, 132, 255, 0.28);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
       width: 34px;
       height: 34px;
       border-radius: var(--radius-pill);
-      background: var(--bg-secondary);
+      background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       display: inline-flex;
@@ -292,7 +245,7 @@
     }
 
     .icon-btn:hover {
-      background: var(--bg-tertiary);
+      background: var(--bg-secondary);
     }
 
     .pill-btn-sm {
@@ -302,71 +255,185 @@
       background: var(--ios-blue-soft);
       color: var(--ios-blue);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       transition: opacity 0.15s ease, transform 0.12s ease;
     }
 
-    /* Date Navigation Row */
-    .date-nav {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    /* Top Segmented Mode Switcher (Daily / Monthly) */
+    .mode-segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg-elevated);
+      padding: 3px;
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
     }
 
-    .date-arrow-btn {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-      border-radius: 11px;
+    .mode-btn {
+      height: 32px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    html.dark .mode-btn.active {
       background: var(--bg-secondary);
+    }
+
+    /* =====================================================================
+       5. STORAGE DIAGNOSTIC BANNER
+       ===================================================================== */
+    .storage-banner {
+      background: var(--ios-amber-soft);
+      border-bottom: 1px solid rgba(255, 159, 10, 0.32);
+      color: var(--ios-amber);
+      padding: 10px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .storage-banner-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .storage-banner-close {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 159, 10, 0.2);
+      color: var(--ios-amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       6. MAIN CONTENT AREA & CARDS
+       ===================================================================== */
+    .main-content {
+      flex: 1;
+      padding: 14px 16px calc(env(safe-area-inset-bottom, 0px) + 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       7. DATE & MONTH NAVIGATORS
+       ===================================================================== */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-arrow-btn {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: var(--shadow-card);
     }
 
     .segmented-dates {
       flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--bg-secondary);
-      padding: 3px;
-      border-radius: 12px;
       min-width: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      gap: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 3px;
+      border-radius: 13px;
+      box-shadow: var(--shadow-card);
     }
 
     .seg-btn {
-      flex: 1;
-      height: 28px;
+      height: 30px;
       border-radius: 9px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
+      padding: 0 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      padding: 0 6px;
       transition: background 0.15s ease, color 0.15s ease;
     }
 
     .seg-btn.active {
-      background: var(--bg-card);
-      color: var(--text-primary);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
-    }
-
-    html.dark .seg-btn.active {
-      background: var(--bg-tertiary);
+      background: var(--ios-blue);
+      color: #FFFFFF;
     }
 
     .date-picker-label {
@@ -384,74 +451,43 @@
       color-scheme: inherit;
     }
 
-    /* =====================================================================
-       STORAGE DIAGNOSTIC WARNING BANNER
-       ===================================================================== */
-    .storage-banner {
-      background: var(--ios-amber-soft);
-      border-bottom: 1px solid rgba(255, 159, 10, 0.3);
-      color: var(--ios-amber);
-      padding: 10px 14px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12px;
-      line-height: 1.4;
-      flex-shrink: 0;
-    }
-
-    .storage-banner-content {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .storage-banner strong {
-      font-weight: 700;
-    }
-
-    .storage-banner-close {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(255, 159, 10, 0.18);
-      color: var(--ios-amber);
+    /* Month Navigator Center Pill */
+    .month-nav-center {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    /* =====================================================================
-       MAIN SCROLLABLE VIEWPORT & CARDS
-       ===================================================================== */
-    .main-scroll {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 14px 16px calc(env(safe-area-inset-bottom, 0px) + 32px);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .main-scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border-radius: var(--radius-card);
-      padding: 18px;
-      border: 1px solid var(--border-subtle);
+      gap: 8px;
       box-shadow: var(--shadow-card);
     }
 
+    .month-nav-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .jump-today-pill {
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--ios-blue-soft);
+      color: var(--ios-blue);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
     /* =====================================================================
-       HERO BUDGET CARD
+       8. HERO CARDS (DAILY & MONTHLY) + INLINE LIMIT EDITORS
        ===================================================================== */
     .hero-top-row {
       display: flex;
@@ -459,21 +495,22 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 12px;
-      min-height: 30px;
+      flex-wrap: wrap;
     }
 
     .date-badge {
       display: inline-flex;
       align-items: center;
+      gap: 5px;
       padding: 4px 10px;
       border-radius: var(--radius-pill);
-      background: var(--bg-secondary);
+      background: var(--bg-elevated);
       color: var(--text-primary);
       font-size: 12px;
       font-weight: 600;
     }
 
-    .limit-control {
+    .limit-trigger-row {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -497,13 +534,28 @@
       font-weight: 700;
     }
 
-    .limit-edit-box {
+    /* Inline Limit Editor Box */
+    .limit-editor-panel {
+      width: 100%;
+      margin-top: 2px;
+      margin-bottom: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .limit-editor-row {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 8px;
     }
 
     .limit-input-wrap {
+      flex: 1;
       position: relative;
       display: flex;
       align-items: center;
@@ -511,50 +563,82 @@
 
     .limit-dollar {
       position: absolute;
-      left: 8px;
-      font-size: 12px;
+      left: 11px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-muted);
       pointer-events: none;
     }
 
     .limit-input {
-      width: 76px;
-      height: 28px;
-      padding: 0 6px 0 18px;
-      border-radius: 8px;
+      width: 100%;
+      height: 38px;
+      padding: 0 10px 0 24px;
+      border-radius: 11px;
       border: 1.5px solid var(--ios-blue);
-      background: var(--bg-secondary);
+      background: var(--bg-card);
       color: var(--text-primary);
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 700;
       outline: none;
     }
 
     .limit-save-btn {
-      height: 28px;
-      padding: 0 9px;
-      border-radius: 8px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 11px;
       background: var(--ios-blue);
       color: #FFFFFF;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     .limit-cancel-btn {
-      height: 28px;
-      padding: 0 8px;
-      border-radius: 8px;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 11px;
       background: var(--bg-secondary);
-      color: var(--text-secondary);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .limit-helper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .helper-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--ios-indigo-soft);
+      color: var(--ios-indigo);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .inline-error {
+      margin: 0;
       font-size: 12px;
       font-weight: 600;
+      color: var(--ios-red);
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .hero-eyebrow {
       margin: 0;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
@@ -570,12 +654,12 @@
 
     .hero-amount {
       margin: 0;
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.05;
+      line-height: 1.08;
       color: var(--text-primary);
-      transition: color 0.25s ease;
+      transition: color 0.2s ease;
     }
 
     .hero-amount.over-budget {
@@ -599,7 +683,7 @@
       width: 100%;
       height: 11px;
       border-radius: var(--radius-pill);
-      background: var(--bg-secondary);
+      background: var(--bg-elevated);
       padding: 2px;
       overflow: hidden;
     }
@@ -609,7 +693,7 @@
       width: 0%;
       border-radius: var(--radius-pill);
       background: var(--ios-green);
-      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+      transition: width 0.38s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
     }
 
     .progress-meta {
@@ -627,8 +711,8 @@
       font-weight: 700;
     }
 
-    /* 3-Column Cumulative Strip */
-    .totals-strip {
+    /* 3-Column Integrated Summary / Pacing Strip */
+    .summary-strip {
       margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid var(--border-subtle);
@@ -637,46 +721,84 @@
       gap: 8px;
     }
 
-    .total-tile {
-      background: var(--bg-secondary);
+    .summary-tile {
+      background: var(--bg-elevated);
+      border: 1px solid transparent;
       border-radius: 14px;
-      padding: 9px 6px;
+      padding: 9px 7px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
     }
 
-    .total-tile-label {
+    .summary-tile-btn {
+      width: 100%;
+      border-color: var(--border-subtle);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .summary-tile-btn:hover {
+      border-color: var(--ios-blue);
+    }
+
+    .tile-label {
       margin: 0;
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 3px;
     }
 
-    .total-tile-value {
-      margin: 3px 0 0;
+    .tile-value {
+      margin: 0;
       font-size: 13px;
       font-weight: 800;
       color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .tile-sub {
+      margin: 0;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .mini-bar-track {
+      width: 100%;
+      height: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-secondary);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: var(--ios-green);
+      transition: width 0.35s ease, background-color 0.25s ease;
     }
 
     /* =====================================================================
-       FAST EXPENSE ENTRY CARD
+       9. QUICK ADD EXPENSE CARD
        ===================================================================== */
-    .card-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
     .entry-stack {
       display: flex;
       flex-direction: column;
@@ -686,7 +808,7 @@
     .amount-box {
       display: flex;
       align-items: center;
-      background: var(--bg-secondary);
+      background: var(--bg-elevated);
       border: 1.5px solid transparent;
       border-radius: 16px;
       padding: 10px 14px;
@@ -723,9 +845,9 @@
 
     .clear-btn {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
-      padding: 4px 8px;
+      padding: 5px 8px;
       border-radius: 8px;
     }
 
@@ -741,9 +863,9 @@
     }
 
     .preset-btn {
-      height: 34px;
+      height: 36px;
       border-radius: 11px;
-      background: var(--bg-secondary);
+      background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       font-size: 13px;
       font-weight: 700;
@@ -762,7 +884,7 @@
       padding: 0 14px;
       border-radius: 14px;
       border: 1.5px solid transparent;
-      background: var(--bg-secondary);
+      background: var(--bg-elevated);
       color: var(--text-primary);
       font-size: 14px;
       font-weight: 500;
@@ -781,44 +903,41 @@
     .field-label {
       margin: 0 0 8px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
     }
 
-    .category-scroll {
+    .category-grid {
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .category-scroll::-webkit-scrollbar {
-      display: none;
+      flex-wrap: wrap;
+      gap: 7px;
     }
 
     .cat-pill {
-      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 12px;
-      border-radius: 14px;
-      background: var(--bg-secondary);
+      padding: 7px 11px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-primary);
-      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .cat-pill.active {
       background: var(--ios-blue);
       border-color: var(--ios-blue);
       color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(10, 132, 255, 0.3);
+      box-shadow: 0 4px 12px rgba(10, 132, 255, 0.28);
+    }
+
+    .cat-pill svg {
+      flex-shrink: 0;
     }
 
     .primary-cta {
@@ -842,7 +961,7 @@
     }
 
     /* =====================================================================
-       EXPENSE FEED
+       10. TRANSACTIONS FEED (INLINE EDIT & INLINE DELETE CONFIRMATION)
        ===================================================================== */
     .feed-section {
       display: flex;
@@ -870,34 +989,41 @@
       margin-left: 4px;
     }
 
-    .feed-subtitle {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
     .expense-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
-    .tx-row {
+    .tx-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 12px 14px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 10px;
       box-shadow: var(--shadow-card);
-      animation: fadeSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: fadeSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tx-card.nested {
+      background: var(--bg-elevated);
+      box-shadow: none;
+      border-radius: 14px;
+      padding: 10px 12px;
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tx-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .tx-left {
@@ -909,13 +1035,12 @@
     }
 
     .tx-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
       flex-shrink: 0;
     }
 
@@ -937,12 +1062,15 @@
       font-size: 11px;
       font-weight: 500;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tx-right {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -957,12 +1085,16 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: var(--bg-secondary);
+      background: var(--bg-elevated);
       color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: center;
       transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tx-card.nested .tx-action-btn {
+      background: var(--bg-card);
     }
 
     .tx-action-btn.edit:hover {
@@ -975,25 +1107,139 @@
       color: var(--ios-red);
     }
 
+    /* Inline Delete Confirmation Bar */
+    .inline-confirm-bar {
+      background: var(--ios-red-soft);
+      border: 1px solid rgba(255, 69, 58, 0.28);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .inline-confirm-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ios-red);
+    }
+
+    .inline-confirm-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-danger-sm {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 8px;
+      background: var(--ios-red);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .btn-ghost-sm {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Inline Edit Form Panel (Pure Div) */
+    .inline-edit-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-card.nested .inline-edit-box {
+      background: var(--bg-card);
+    }
+
+    .inline-edit-row {
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      gap: 8px;
+    }
+
+    .inline-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .tx-card.nested .inline-input {
+      background: var(--bg-elevated);
+    }
+
+    .inline-input:focus {
+      border-color: var(--ios-blue);
+    }
+
+    .inline-edit-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-save-sm {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 9px;
+      background: var(--ios-blue);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .btn-cancel-sm {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 9px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Empty State */
     .empty-state {
       background: var(--bg-card);
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius-card);
-      padding: 28px 20px;
+      padding: 26px 18px;
       text-align: center;
     }
 
     .empty-icon {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       margin: 0 auto 10px;
-      border-radius: 15px;
+      border-radius: 14px;
       background: var(--ios-indigo-soft);
       color: var(--ios-indigo);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
     }
 
     .empty-title {
@@ -1004,14 +1250,220 @@
 
     .empty-desc {
       margin: 5px auto 0;
-      max-width: 235px;
+      max-width: 245px;
       font-size: 12px;
       line-height: 1.45;
       color: var(--text-muted);
     }
 
     /* =====================================================================
-       TOAST NOTIFICATION
+       11. MONTHLY VIEW: CATEGORY BREAKDOWN & DAILY TOTALS GROUPED LIST
+       ===================================================================== */
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .breakdown-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .breakdown-cat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .breakdown-cat-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .breakdown-values {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .breakdown-pct {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .breakdown-amt {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .breakdown-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .breakdown-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Monthly Activity Card Header Toggle */
+    .mini-segmented {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mini-seg-btn {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mini-seg-btn.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    }
+
+    html.dark .mini-seg-btn.active {
+      background: var(--bg-secondary);
+    }
+
+    .day-group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-group-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .day-jump-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+      gap: 2px;
+    }
+
+    .day-jump-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .day-jump-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .day-group-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .day-status-pill {
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .day-status-pill.under {
+      background: var(--ios-green-soft);
+      color: var(--ios-green);
+    }
+
+    .day-status-pill.over {
+      background: var(--ios-red-soft);
+      color: var(--ios-red);
+    }
+
+    .day-total-amt {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .expand-day-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease;
+    }
+
+    .expand-day-btn.expanded {
+      transform: rotate(180deg);
+    }
+
+    .day-tx-drawer {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* =====================================================================
+       12. TOAST & HELP / INFO MODAL
        ===================================================================== */
     .toast {
       position: fixed;
@@ -1020,15 +1472,8 @@
       transform: translate(-50%, 16px);
       opacity: 0;
       pointer-events: none;
-      z-index: 80;
-      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @media (min-width: 640px) {
-      .toast {
-        position: absolute;
-        bottom: 24px;
-      }
+      z-index: 90;
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .toast.show {
@@ -1050,17 +1495,14 @@
       align-items: center;
       gap: 8px;
       white-space: nowrap;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
     }
 
-    /* =====================================================================
-       BOTTOM SHEETS / MODALS (Info Sheet & Edit Expense Modal)
-       ===================================================================== */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.56);
+      z-index: 70;
+      background: rgba(0, 0, 0, 0.62);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: flex;
@@ -1071,28 +1513,29 @@
 
     @media (min-width: 640px) {
       .sheet-backdrop {
-        position: absolute;
         align-items: center;
       }
     }
 
     .sheet-panel {
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
+      max-height: 88vh;
+      overflow-y: auto;
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: 26px;
       padding: 20px;
       padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      animation: sheetIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.6);
       display: flex;
       flex-direction: column;
       gap: 14px;
+      animation: sheetIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes sheetIn {
-      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      from { opacity: 0; transform: translateY(22px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -1105,24 +1548,24 @@
     .sheet-title {
       margin: 0;
       font-size: 17px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .sheet-close-btn {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: var(--bg-secondary);
+      background: var(--bg-elevated);
       color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 700;
     }
 
     .status-box {
-      background: var(--bg-secondary);
+      background: var(--bg-elevated);
       border-radius: 16px;
       padding: 12px 14px;
       display: flex;
@@ -1155,11 +1598,11 @@
       margin: 3px 0 0;
       font-size: 11px;
       color: var(--text-muted);
-      line-height: 1.35;
+      line-height: 1.38;
     }
 
     .step-card {
-      background: var(--bg-secondary);
+      background: var(--bg-elevated);
       border-radius: 14px;
       padding: 11px 12px;
       display: flex;
@@ -1185,75 +1628,45 @@
       margin-top: 1px;
     }
 
-    .sheet-btn-row {
+    .danger-zone {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
       display: flex;
+      flex-direction: column;
       gap: 8px;
     }
 
-    .secondary-cta {
-      flex: 1;
-      height: 44px;
-      border-radius: 14px;
-      background: var(--bg-secondary);
-      color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .modal-field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .date-field-input {
+    .btn-outline-danger {
       width: 100%;
       height: 42px;
-      padding: 0 12px;
-      border-radius: 12px;
-      border: 1.5px solid transparent;
-      background: var(--bg-secondary);
-      color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .date-field-input:focus {
-      border-color: var(--ios-blue);
+      border-radius: 14px;
+      background: var(--ios-red-soft);
+      color: var(--ios-red);
+      border: 1px solid rgba(255, 69, 58, 0.25);
+      font-size: 13px;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
 
   <div class="desktop-shell">
-    <div class="app-frame">
+    <div class="app-container">
 
-      <!-- Desktop iPhone Status Bar -->
-      <div class="ios-status-bar" aria-hidden="true">
-        <span id="ios-clock">9:41</span>
-        <div class="dynamic-island">
-          <span class="dynamic-island-lens"></span>
-        </div>
-        <div class="status-icons">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h3v-4H2v4zm5 0h3v-7H7v7zm5 0h3v-10h-3v10zm5 0h3V4h-3v16z"/></svg>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/></svg>
-          <svg width="20" height="12" viewBox="0 0 26 14" fill="none"><rect x="1" y="2" width="21" height="10" rx="2.5" stroke="currentColor" stroke-width="1.6"/><rect x="3.2" y="4.2" width="16.6" height="5.6" rx="1" fill="currentColor"/><path d="M24 5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-      </div>
-
-      <!-- Sticky Glassmorphic Header -->
+      <!-- ===============================================================
+           STICKY GLASSMORPHIC HEADER + MODE SWITCHER
+           =============================================================== -->
       <header class="app-header">
         <div class="header-top">
-          <div>
-            <p class="brand-eyebrow">Daily Budget</p>
+          <div class="brand-row">
             <h1 class="brand-title">DailyPulse</h1>
+            <span class="version-badge">v4</span>
           </div>
 
           <div class="header-actions">
-            <!-- Export CSV -->
+            <!-- CSV Export -->
             <button id="export-csv-btn" type="button" class="pill-btn-sm" title="Export CSV">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
@@ -1261,301 +1674,482 @@
               <span>CSV</span>
             </button>
 
-            <!-- Info / Install Guide (?) -->
-            <button id="info-btn" type="button" class="icon-btn" title="Install &amp; Storage Info" aria-label="Install and Storage Info">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Theme Toggle (Sun / Moon) -->
+            <button id="theme-toggle-btn" type="button" class="icon-btn" title="Toggle Light or Dark Mode" aria-label="Toggle Light or Dark Mode">
+              <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF9F0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <svg id="icon-moon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </button>
+
+            <!-- Help / Install Guide / Storage Status (?) -->
+            <button id="info-btn" type="button" class="icon-btn" title="Install Guide &amp; Storage Status" aria-label="Install Guide and Storage Status">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"/>
                 <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
                 <line x1="12" y1="17" x2="12.01" y2="17"/>
               </svg>
             </button>
-
-            <!-- Sun / Moon Theme Toggle -->
-            <button id="theme-toggle-btn" type="button" class="icon-btn" title="Toggle Dark or Light Mode" aria-label="Toggle Theme">
-              <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF9F0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-              </svg>
-              <svg id="icon-moon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-              </svg>
-            </button>
           </div>
         </div>
 
-        <!-- Local Date Navigation Bar -->
-        <div class="date-nav">
-          <button id="date-prev-btn" type="button" class="date-arrow-btn" title="Previous Day" aria-label="Previous Day">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 18 9 12 15 6"/>
+        <!-- Top Segmented Mode Switcher: Daily vs Monthly -->
+        <div class="mode-segmented" role="tablist" aria-label="Budget View Mode">
+          <button id="tab-daily-btn" type="button" class="mode-btn active" role="tab" aria-selected="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
             </svg>
+            <span>Daily</span>
           </button>
-
-          <div class="segmented-dates">
-            <button id="date-yesterday-btn" type="button" class="seg-btn">Yesterday</button>
-            <button id="date-today-btn" type="button" class="seg-btn active">Today</button>
-            <label id="date-picker-wrapper" class="seg-btn date-picker-label">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
-              </svg>
-              <span id="date-picker-text">Pick</span>
-              <input id="custom-date-input" type="date" class="date-picker-input" aria-label="Pick a date" />
-            </label>
-          </div>
-
-          <button id="date-next-btn" type="button" class="date-arrow-btn" title="Next Day" aria-label="Next Day">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"/>
+          <button id="tab-monthly-btn" type="button" class="mode-btn" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
             </svg>
+            <span>Monthly</span>
           </button>
         </div>
       </header>
 
-      <!-- Storage Blocked Diagnostic Warning Banner (Shown only if localStorage fails) -->
+      <!-- Storage Blocked Diagnostic Banner -->
       <div id="storage-warning-banner" class="storage-banner hidden" role="alert">
         <div class="storage-banner-content">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;" aria-hidden="true">
             <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
             <line x1="12" y1="9" x2="12" y2="13"/>
             <line x1="12" y1="17" x2="12.01" y2="17"/>
           </svg>
-          <span><strong>Storage blocked:</strong> Browser storage is unavailable (e.g., Private Browsing). The app works in memory, but data will not persist after closing.</span>
+          <span><strong>Storage Blocked:</strong> Browser storage is unavailable (e.g., Private Browsing or Block All Cookies). DailyPulse still works in memory, but changes will not persist after closing.</span>
         </div>
-        <button id="dismiss-storage-warning" type="button" class="storage-banner-close" aria-label="Dismiss warning">×</button>
+        <button id="dismiss-storage-warning" type="button" class="storage-banner-close" aria-label="Dismiss storage warning">×</button>
       </div>
 
-      <!-- Main Scrollable Viewport -->
-      <main class="main-scroll">
+      <!-- ===============================================================
+           MAIN CONTENT AREA
+           =============================================================== -->
+      <main class="main-content">
 
-        <!-- 1. Dynamic Budget Hero Card -->
-        <section class="card" aria-label="Daily Budget Summary">
-          <div class="hero-top-row">
-            <span id="hero-date-badge" class="date-badge">Today</span>
+        <!-- =============================================================
+             VIEW 1: DAILY VIEW
+             ============================================================= -->
+        <div id="daily-view" class="view-stack">
 
-            <div class="limit-control">
-              <span class="limit-label">Daily Limit:</span>
-
-              <button id="edit-budget-btn" type="button" class="limit-edit-btn" title="Edit Daily Limit">
-                <span id="daily-limit-display" class="tabular-nums">$75.00</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 20h9"/>
-                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-                </svg>
-              </button>
-
-              <!-- Inline Daily Limit Editor (Zero <form>, pure <div>) -->
-              <div id="edit-budget-box" class="limit-edit-box hidden">
-                <div class="limit-input-wrap">
-                  <span class="limit-dollar">$</span>
-                  <input id="daily-limit-input" type="text" inputmode="decimal" autocomplete="off" class="limit-input tabular-nums" aria-label="Daily Limit Amount" />
-                </div>
-                <button id="save-budget-btn" type="button" class="limit-save-btn">Save</button>
-                <button id="cancel-budget-btn" type="button" class="limit-cancel-btn">Cancel</button>
-              </div>
-            </div>
-          </div>
-
-          <p id="remaining-label" class="hero-eyebrow">Remaining Today</p>
-          <div class="hero-balance-row">
-            <h2 id="remaining-amount" class="hero-amount tabular-nums">$75.00</h2>
-            <span id="percentage-badge" class="pct-badge tabular-nums">0% used</span>
-          </div>
-
-          <!-- Animated Color-Shifting Progress Bar -->
-          <div class="progress-track">
-            <div id="budget-progress-bar" class="progress-fill"></div>
-          </div>
-          <div class="progress-meta">
-            <span>Spent: <strong id="total-spent-display" class="tabular-nums">$0.00</strong></span>
-            <span id="status-message">On track</span>
-          </div>
-
-          <!-- Cumulative Running Totals 3-Column Strip -->
-          <div class="totals-strip">
-            <div class="total-tile">
-              <p class="total-tile-label">Day Total</p>
-              <p id="strip-day-total" class="total-tile-value tabular-nums">$0.00</p>
-            </div>
-            <div class="total-tile">
-              <p class="total-tile-label">This Week</p>
-              <p id="strip-week-total" class="total-tile-value tabular-nums">$0.00</p>
-            </div>
-            <div class="total-tile">
-              <p class="total-tile-label">Month Total</p>
-              <p id="strip-month-total" class="total-tile-value tabular-nums">$0.00</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- 2. Fast Expense Entry Card (Zero <form>, pure <div>) -->
-        <section class="card" aria-label="Add Expense">
-          <div class="card-header-row">
-            <h3 class="card-title">Add Expense</h3>
-          </div>
-
-          <div class="entry-stack">
-            <!-- Amount + Quick Presets -->
-            <div>
-              <div class="amount-box">
-                <span class="amount-prefix">$</span>
-                <input
-                  id="expense-amount"
-                  type="text"
-                  inputmode="decimal"
-                  autocomplete="off"
-                  placeholder="0.00"
-                  class="amount-input tabular-nums"
-                  aria-label="Expense amount"
-                />
-                <button id="clear-amount-btn" type="button" class="clear-btn hidden">Clear</button>
-              </div>
-
-              <div class="preset-grid">
-                <button type="button" class="preset-btn" data-preset="5">+$5</button>
-                <button type="button" class="preset-btn" data-preset="10">+$10</button>
-                <button type="button" class="preset-btn" data-preset="20">+$20</button>
-                <button type="button" class="preset-btn" data-preset="50">+$50</button>
-              </div>
-            </div>
-
-            <!-- Optional Note -->
-            <div>
-              <input
-                id="expense-note"
-                type="text"
-                maxlength="60"
-                autocomplete="off"
-                placeholder="Note (e.g., Lunch, coffee, gas...)"
-                class="note-input"
-                aria-label="Expense note"
-              />
-            </div>
-
-            <!-- Category Pills -->
-            <div>
-              <p class="field-label">Category</p>
-              <div id="category-pills" class="category-scroll" role="radiogroup" aria-label="Expense Category"></div>
-            </div>
-
-            <!-- Prominent Full-Width iOS Blue CTA -->
-            <button id="add-expense-btn" type="button" class="primary-cta">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"/>
-                <line x1="5" y1="12" x2="19" y2="12"/>
+          <!-- Daily Date Navigator -->
+          <div class="nav-bar" aria-label="Date Navigation">
+            <button id="date-prev-btn" type="button" class="nav-arrow-btn" title="Previous Day" aria-label="Previous Day">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
               </svg>
-              <span>Add Expense</span>
+            </button>
+
+            <div class="segmented-dates">
+              <button id="date-today-btn" type="button" class="seg-btn active">Today</button>
+              <button id="date-yesterday-btn" type="button" class="seg-btn">Yesterday</button>
+              <label id="date-picker-wrapper" class="seg-btn date-picker-label">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span id="date-picker-text">Custom</span>
+                <input id="custom-date-input" type="date" class="date-picker-input" aria-label="Select custom date" />
+              </label>
+            </div>
+
+            <button id="date-next-btn" type="button" class="nav-arrow-btn" title="Next Day" aria-label="Next Day">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
             </button>
           </div>
-        </section>
 
-        <!-- 3. Expense List for Selected Date -->
-        <section class="feed-section" aria-label="Daily Expenses">
-          <div class="feed-header">
-            <h3 class="feed-title">
-              Transactions <span id="tx-count-badge" class="feed-count">(0)</span>
-            </h3>
-            <span id="feed-date-subtitle" class="feed-subtitle">Today</span>
+          <!-- Daily Budget Hero Card -->
+          <section class="card" aria-label="Daily Budget Summary">
+            <div class="hero-top-row">
+              <span id="hero-date-badge" class="date-badge">Today</span>
+
+              <div class="limit-trigger-row">
+                <span class="limit-label">Daily Limit:</span>
+                <button id="edit-daily-limit-btn" type="button" class="limit-edit-btn">
+                  <span id="daily-limit-display" class="tabular-nums">$75.00</span>
+                  <span>Edit Limit</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Daily Limit Editor (Only Save/Enter commits; Cancel/Escape closes) -->
+            <div id="daily-limit-editor" class="limit-editor-panel hidden">
+              <div class="limit-editor-row">
+                <div class="limit-input-wrap">
+                  <span class="limit-dollar">$</span>
+                  <input
+                    id="daily-limit-input"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="75.00"
+                    class="limit-input tabular-nums"
+                    aria-label="New Daily Limit"
+                  />
+                </div>
+                <button id="save-daily-limit-btn" type="button" class="limit-save-btn">Save</button>
+                <button id="cancel-daily-limit-btn" type="button" class="limit-cancel-btn">Cancel</button>
+              </div>
+              <div class="limit-helper-row">
+                <button id="match-monthly-div-days-btn" type="button" class="helper-chip-btn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+                  </svg>
+                  <span id="match-monthly-div-label">Match Monthly ÷ 31</span>
+                </button>
+                <p id="daily-limit-error" class="inline-error hidden"></p>
+              </div>
+            </div>
+
+            <p id="daily-remaining-label" class="hero-eyebrow">Remaining Today</p>
+            <div class="hero-balance-row">
+              <h2 id="daily-remaining-amount" class="hero-amount tabular-nums">$75.00</h2>
+              <span id="daily-pct-badge" class="pct-badge tabular-nums">0% used</span>
+            </div>
+
+            <!-- Daily Animated Progress Bar -->
+            <div class="progress-track">
+              <div id="daily-progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="progress-meta">
+              <span>Spent Today: <strong id="daily-spent-display" class="tabular-nums">$0.00</strong></span>
+              <span id="daily-status-text">On track</span>
+            </div>
+
+            <!-- Integrated 3-Column Summary Strip (Tapping Monthly opens Monthly View) -->
+            <div class="summary-strip">
+              <div class="summary-tile">
+                <p class="tile-label">This Week</p>
+                <p id="daily-strip-week" class="tile-value tabular-nums">$0.00</p>
+                <p class="tile-sub">Sun–Sat</p>
+              </div>
+
+              <button id="daily-jump-monthly-spent" type="button" class="summary-tile summary-tile-btn" title="Open Monthly View">
+                <p class="tile-label">
+                  <span>This Month</span>
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </p>
+                <p id="daily-strip-month-spent" class="tile-value tabular-nums">$0.00</p>
+                <div class="mini-bar-track">
+                  <div id="daily-strip-month-bar" class="mini-bar-fill"></div>
+                </div>
+              </button>
+
+              <button id="daily-jump-monthly-left" type="button" class="summary-tile summary-tile-btn" title="Open Monthly View">
+                <p class="tile-label">Month Left</p>
+                <p id="daily-strip-month-left" class="tile-value tabular-nums">$2,000.00</p>
+                <p id="daily-strip-month-limit" class="tile-sub tabular-nums">of $2,000</p>
+              </button>
+            </div>
+          </section>
+
+          <!-- Quick Add Expense Card -->
+          <section class="card" aria-label="Quick Add Expense">
+            <div class="card-header">
+              <h3 class="card-title">Quick Add Expense</h3>
+              <span id="entry-target-date" class="card-subtitle">Today</span>
+            </div>
+
+            <div class="entry-stack">
+              <!-- Amount + Presets -->
+              <div>
+                <div class="amount-box">
+                  <span class="amount-prefix">$</span>
+                  <input
+                    id="expense-amount-input"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="0.00"
+                    class="amount-input tabular-nums"
+                    aria-label="Expense amount"
+                  />
+                  <button id="clear-amount-btn" type="button" class="clear-btn hidden">Clear</button>
+                </div>
+
+                <div class="preset-grid">
+                  <button type="button" class="preset-btn" data-preset="5">+$5</button>
+                  <button type="button" class="preset-btn" data-preset="10">+$10</button>
+                  <button type="button" class="preset-btn" data-preset="20">+$20</button>
+                  <button type="button" class="preset-btn" data-preset="50">+$50</button>
+                </div>
+              </div>
+
+              <!-- Optional Note -->
+              <div>
+                <input
+                  id="expense-note-input"
+                  type="text"
+                  maxlength="64"
+                  autocomplete="off"
+                  placeholder="Note / Description (optional)"
+                  class="note-input"
+                  aria-label="Expense description"
+                />
+              </div>
+
+              <!-- Category Pills -->
+              <div>
+                <p class="field-label">Category</p>
+                <div id="entry-category-pills" class="category-grid" role="radiogroup" aria-label="Expense Category"></div>
+              </div>
+
+              <!-- Save Expense Button + Inline Error -->
+              <div>
+                <button id="save-expense-btn" type="button" class="primary-cta">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                  <span>Save Expense</span>
+                </button>
+                <p id="add-expense-error" class="inline-error hidden" style="margin-top:8px;justify-content:center;"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Expenses List for Selected Day -->
+          <section class="feed-section" aria-label="Selected Day Expenses">
+            <div class="feed-header">
+              <h3 class="feed-title">
+                Expenses <span id="daily-tx-count" class="feed-count">(0)</span>
+              </h3>
+              <span id="daily-feed-date-label" class="card-subtitle">Today</span>
+            </div>
+
+            <div id="daily-expense-list" class="expense-list"></div>
+
+            <div id="daily-empty-state" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="16"/>
+                  <line x1="8" y1="12" x2="16" y2="12"/>
+                </svg>
+              </div>
+              <p class="empty-title">No expenses logged</p>
+              <p class="empty-desc">Tap a quick preset or enter an amount above to track spending for this day.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- =============================================================
+             VIEW 2: MONTHLY VIEW
+             ============================================================= -->
+        <div id="monthly-view" class="view-stack hidden">
+
+          <!-- Month Navigator -->
+          <div class="nav-bar" aria-label="Month Navigation">
+            <button id="month-prev-btn" type="button" class="nav-arrow-btn" title="Previous Month" aria-label="Previous Month">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+
+            <div class="month-nav-center">
+              <span id="month-nav-title" class="month-nav-title">December 2026</span>
+              <button id="month-this-btn" type="button" class="jump-today-pill hidden">This Month</button>
+            </div>
+
+            <button id="month-next-btn" type="button" class="nav-arrow-btn" title="Next Month" aria-label="Next Month">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
           </div>
 
-          <div id="expense-list" class="expense-list"></div>
+          <!-- Monthly Budget Hero Card -->
+          <section class="card" aria-label="Monthly Budget Summary">
+            <div class="hero-top-row">
+              <span id="monthly-hero-badge" class="date-badge">December 2026</span>
 
-          <div id="empty-state" class="empty-state">
-            <div class="empty-icon" aria-hidden="true">✨</div>
-            <p class="empty-title">No expenses logged</p>
-            <p class="empty-desc">Tap a quick preset above or enter an amount to log your first expense for this day.</p>
-          </div>
-        </section>
+              <div class="limit-trigger-row">
+                <span class="limit-label">Monthly Limit:</span>
+                <button id="edit-monthly-limit-btn" type="button" class="limit-edit-btn">
+                  <span id="monthly-limit-display" class="tabular-nums">$2,000.00</span>
+                  <span>Edit Monthly Limit</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Monthly Limit Editor -->
+            <div id="monthly-limit-editor" class="limit-editor-panel hidden">
+              <div class="limit-editor-row">
+                <div class="limit-input-wrap">
+                  <span class="limit-dollar">$</span>
+                  <input
+                    id="monthly-limit-input"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="2000.00"
+                    class="limit-input tabular-nums"
+                    aria-label="New Monthly Limit"
+                  />
+                </div>
+                <button id="save-monthly-limit-btn" type="button" class="limit-save-btn">Save</button>
+                <button id="cancel-monthly-limit-btn" type="button" class="limit-cancel-btn">Cancel</button>
+              </div>
+              <div class="limit-helper-row">
+                <button id="match-daily-times-days-btn" type="button" class="helper-chip-btn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+                  </svg>
+                  <span id="match-daily-times-label">Match Daily × 31</span>
+                </button>
+                <p id="monthly-limit-error" class="inline-error hidden"></p>
+              </div>
+            </div>
+
+            <p id="monthly-remaining-label" class="hero-eyebrow">Monthly Remaining</p>
+            <div class="hero-balance-row">
+              <h2 id="monthly-remaining-amount" class="hero-amount tabular-nums">$2,000.00</h2>
+              <span id="monthly-pct-badge" class="pct-badge tabular-nums">0% used</span>
+            </div>
+
+            <!-- Monthly Progress Bar -->
+            <div class="progress-track">
+              <div id="monthly-progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="progress-meta">
+              <span>Spent This Month: <strong id="monthly-spent-display" class="tabular-nums">$0.00</strong></span>
+              <span id="monthly-status-text">On track</span>
+            </div>
+
+            <!-- 3-Column Pacing Stats Strip -->
+            <div class="summary-strip">
+              <div class="summary-tile">
+                <p class="tile-label">Daily Avg</p>
+                <p id="monthly-stat-avg" class="tile-value tabular-nums">$0.00</p>
+                <p id="monthly-stat-avg-sub" class="tile-sub">per day</p>
+              </div>
+
+              <div class="summary-tile">
+                <p class="tile-label">Safe Daily Pace</p>
+                <p id="monthly-stat-pace" class="tile-value tabular-nums">$0.00</p>
+                <p id="monthly-stat-pace-sub" class="tile-sub">remaining</p>
+              </div>
+
+              <div class="summary-tile">
+                <p class="tile-label">Days Under Limit</p>
+                <p id="monthly-stat-under" class="tile-value tabular-nums">0 / 0</p>
+                <p class="tile-sub">active days</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Category Breakdown Card -->
+          <section class="card" aria-label="Monthly Category Breakdown">
+            <div class="card-header">
+              <h3 class="card-title">Category Breakdown</h3>
+              <span id="breakdown-month-label" class="card-subtitle">December 2026</span>
+            </div>
+
+            <div id="category-breakdown-list" class="breakdown-list"></div>
+
+            <div id="breakdown-empty-state" class="empty-state" style="border:none;padding:14px 8px;">
+              <p class="empty-title">No spending this month yet</p>
+              <p class="empty-desc">Categories will appear here ranked from highest to lowest once you log expenses.</p>
+            </div>
+          </section>
+
+          <!-- Daily Totals & Monthly Activity Card -->
+          <section class="card" aria-label="Daily Totals and Monthly Activity">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Daily Totals &amp; Activity</h3>
+              </div>
+              <div class="mini-segmented" role="tablist" aria-label="Monthly Activity Layout">
+                <button id="monthly-mode-days-btn" type="button" class="mini-seg-btn active">By Day</button>
+                <button id="monthly-mode-all-btn" type="button" class="mini-seg-btn">All Items</button>
+              </div>
+            </div>
+
+            <div id="monthly-activity-container" class="day-group-list"></div>
+
+            <div id="monthly-activity-empty" class="empty-state" style="border:none;padding:16px 8px;">
+              <p class="empty-title">No transactions in this month</p>
+              <p class="empty-desc">Switch to the Daily tab to add expenses, or navigate to another month above.</p>
+            </div>
+          </section>
+
+        </div>
 
       </main>
 
-      <!-- Desktop Home Indicator -->
-      <div class="ios-home-indicator" aria-hidden="true">
-        <div class="ios-home-bar"></div>
-      </div>
-
-      <!-- Floating iOS Toast -->
+      <!-- Floating Toast -->
       <div id="toast" class="toast" role="status" aria-live="polite">
         <div class="toast-pill">
-          <span id="toast-icon" style="color: #30D158; font-weight: 800;">✓</span>
-          <span id="toast-message">Added $0.00</span>
+          <span id="toast-icon" style="color:#30D158;font-weight:800;">✓</span>
+          <span id="toast-message">Saved</span>
         </div>
       </div>
 
-      <!-- Bottom Sheet: Install Guide & Storage Status (?) -->
-      <div id="info-sheet-backdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="info-sheet-title">
+      <!-- ===============================================================
+           HELP / PWA INSTALL / STORAGE STATUS MODAL (?)
+           =============================================================== -->
+      <div id="info-modal-backdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
         <div class="sheet-panel">
           <div class="sheet-header">
-            <h3 id="info-sheet-title" class="sheet-title">iPhone Setup &amp; Storage</h3>
-            <button id="close-info-sheet" type="button" class="sheet-close-btn" aria-label="Close">×</button>
+            <h3 id="info-modal-title" class="sheet-title">DailyPulse v4 — Info &amp; Setup</h3>
+            <button id="close-info-modal" type="button" class="sheet-close-btn" aria-label="Close modal">×</button>
           </div>
 
-          <!-- Live Storage Diagnostic -->
+          <!-- Storage Status Diagnostic -->
           <div class="status-box">
             <div>
               <div class="status-pill-row">
                 <span id="storage-status-dot" class="status-dot"></span>
-                <span id="storage-status-label">Saved Locally</span>
+                <span id="storage-status-badge">Saved Locally (OK)</span>
               </div>
-              <p id="storage-status-desc" class="status-sub">Your daily limit and expenses stay privately on this device.</p>
+              <p id="storage-status-desc" class="status-sub">Your daily limit, monthly limit, and expenses stay privately on this device.</p>
             </div>
-            <span id="sheet-storage-count" class="date-badge tabular-nums">0 items</span>
+            <span id="modal-expense-count" class="date-badge tabular-nums">0 saved</span>
           </div>
 
-          <!-- Concise Add to Home Screen Steps -->
+          <!-- Safari Add to Home Screen Instructions -->
           <div style="display:flex;flex-direction:column;gap:8px;">
             <div class="step-card">
               <span class="step-num">1</span>
-              <span>Open this page in a regular (non-Private) <strong>Safari</strong> tab and tap the <strong>Share</strong> button at the bottom.</span>
+              <span>Open DailyPulse in a regular (non-Private) <strong>Safari</strong> tab and tap the <strong>Share</strong> button at the bottom.</span>
             </div>
             <div class="step-card">
               <span class="step-num">2</span>
-              <span>Scroll down and tap <strong>Add to Home Screen</strong>. Launch DailyPulse from its icon so your data stays in one vault offline.</span>
+              <span>Tap <strong>Add to Home Screen</strong>, then launch DailyPulse from its icon so your data stays saved in one offline vault.</span>
             </div>
           </div>
 
-          <button id="sheet-export-csv-btn" type="button" class="primary-cta" style="height:44px;">
+          <button id="modal-export-csv-btn" type="button" class="primary-cta" style="height:44px;">
             Export All Expenses (CSV)
           </button>
-        </div>
-      </div>
 
-      <!-- Modal / Bottom Sheet: Edit Transaction -->
-      <div id="edit-modal-backdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
-        <div class="sheet-panel">
-          <div class="sheet-header">
-            <h3 id="edit-modal-title" class="sheet-title">Edit Expense</h3>
-            <button id="close-edit-modal" type="button" class="sheet-close-btn" aria-label="Close">×</button>
-          </div>
+          <!-- Safe Two-Step Inline Clear All Data -->
+          <div class="danger-zone">
+            <button id="clear-all-trigger-btn" type="button" class="btn-outline-danger">Clear All Data</button>
 
-          <div class="modal-field-group">
-            <p class="field-label" style="margin:0;">Amount</p>
-            <div class="amount-box" style="padding:8px 12px;">
-              <span class="amount-prefix" style="font-size:20px;">$</span>
-              <input id="edit-amount-input" type="text" inputmode="decimal" autocomplete="off" class="amount-input tabular-nums" style="font-size:22px;" aria-label="Edit amount" />
+            <div id="clear-all-confirm-bar" class="inline-confirm-bar hidden">
+              <span class="inline-confirm-text">Erase all expenses &amp; reset limits?</span>
+              <div class="inline-confirm-actions">
+                <button id="clear-all-confirm-btn" type="button" class="btn-danger-sm">Confirm</button>
+                <button id="clear-all-cancel-btn" type="button" class="btn-ghost-sm">Cancel</button>
+              </div>
             </div>
-          </div>
-
-          <div class="modal-field-group">
-            <p class="field-label" style="margin:0;">Note</p>
-            <input id="edit-note-input" type="text" maxlength="60" autocomplete="off" placeholder="Description" class="note-input" aria-label="Edit note" />
-          </div>
-
-          <div class="modal-field-group">
-            <p class="field-label" style="margin:0;">Date</p>
-            <input id="edit-date-input" type="date" class="date-field-input" aria-label="Edit date" />
-          </div>
-
-          <div class="modal-field-group">
-            <p class="field-label" style="margin:0;">Category</p>
-            <div id="edit-category-pills" class="category-scroll"></div>
-          </div>
-
-          <div class="sheet-btn-row">
-            <button id="cancel-edit-btn" type="button" class="secondary-cta">Cancel</button>
-            <button id="save-edit-btn" type="button" class="primary-cta" style="flex:1.5;height:44px;">Save Changes</button>
           </div>
         </div>
       </div>
@@ -1565,35 +2159,94 @@
 
   <script>
     /**
-     * DailyPulse v2 — Zero-Dependency, Offline-Ready iOS Budget PWA
-     * - Strict local timezone dates (zero toISOString() usage)
-     * - Zero <form> tags (impossible to trigger iOS Safari page reloads)
-     * - Single-key localStorage persistence ('dailypulse_v2_state') with fallback
-     * - Guaranteed custom dailyBudget persistence across all expense mutations
+     * DailyPulse v4 — Dual Daily & Monthly Budget PWA
+     * Zero external dependencies, zero <form> tags, zero type="number" inputs,
+     * zero window.confirm()/alert(), zero destructive onblur handlers,
+     * strict local timezone dates, and automatic v3/v2 storage migration.
      */
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'dailypulse_v2_state';
-      const STORAGE_TEST_KEY = '__dailypulse_storage_test__';
+      /* ===================================================================
+         1. CONSTANTS & INLINE SVG CATEGORY DEFINITIONS
+         =================================================================== */
+      const STORAGE_KEY_V4 = 'dailypulse_v4_state';
+      const STORAGE_KEY_V3 = 'dailypulse_v3_state';
+      const STORAGE_KEY_V2 = 'dailypulse_v2_state';
+      const STORAGE_PROBE_KEY = '__dailypulse_v4_probe__';
+
       const DEFAULT_DAILY_BUDGET = 75;
+      const DEFAULT_MONTHLY_BUDGET = 2000;
 
       const CATEGORIES = [
-        { id: 'food',      label: 'Food',      icon: '🍔', bg: 'rgba(255, 159, 10, 0.16)', fg: '#FF9F0A' },
-        { id: 'coffee',    label: 'Coffee',    icon: '☕', bg: 'rgba(217, 119, 6, 0.18)',  fg: '#F59E0B' },
-        { id: 'transport', label: 'Transport', icon: '🚕', bg: 'rgba(10, 132, 255, 0.16)', fg: '#0A84FF' },
-        { id: 'shopping',  label: 'Shopping',  icon: '🛍️', bg: 'rgba(236, 72, 153, 0.16)', fg: '#F472B6' },
-        { id: 'bills',     label: 'Bills',     icon: '⚡', bg: 'rgba(234, 179, 8, 0.16)',  fg: '#FACC15' },
-        { id: 'fun',       label: 'Fun',       icon: '🎬', bg: 'rgba(168, 85, 247, 0.16)', fg: '#C084FC' },
-        { id: 'other',     label: 'Other',     icon: '✨', bg: 'rgba(94, 92, 230, 0.18)',  fg: '#818CF8' }
+        {
+          id: 'food',
+          label: 'Food',
+          color: '#FF9F0A',
+          bg: 'rgba(255, 159, 10, 0.16)',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>'
+        },
+        {
+          id: 'coffee',
+          label: 'Coffee',
+          color: '#D97706',
+          bg: 'rgba(217, 119, 6, 0.18)',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>'
+        },
+        {
+          id: 'transport',
+          label: 'Transport',
+          color: '#0A84FF',
+          bg: 'rgba(10, 132, 255, 0.16)',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2-4H8L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg>'
+        },
+        {
+          id: 'shopping',
+          label: 'Shopping',
+          color: '#EC4899',
+          bg: 'rgba(236, 72, 153, 0.16)',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>'
+        },
+        {
+          id: 'bills',
+          label: 'Bills',
+          color: '#EAB308',
+          bg: 'rgba(234, 179, 8, 0.16)',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+        },
+        {
+          id: 'fun',
+          label: 'Fun',
+          color: '#A855F7',
+          bg: 'rgba(168, 85, 247, 0.16)',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>'
+        },
+        {
+          id: 'health',
+          label: 'Health',
+          color: '#30D158',
+          bg: 'rgba(48, 209, 88, 0.16)',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+        },
+        {
+          id: 'other',
+          label: 'Other',
+          color: '#5E5CE6',
+          bg: 'rgba(94, 92, 230, 0.18)',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>'
+        }
       ];
 
+      function getCategoryById(id) {
+        return CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
+      }
+
       /* ===================================================================
-         1. STRICT LOCAL TIMEZONE DATE UTILITIES (NO toISOString())
+         2. STRICT LOCAL TIMEZONE DATE UTILITIES (ZERO toISOString())
          =================================================================== */
 
       /**
-       * Formats a JS Date object into a strict local YYYY-MM-DD key.
+       * Returns local YYYY-MM-DD key using local calendar parts.
        */
       function toLocalDateKey(dateObj) {
         const d = dateObj instanceof Date ? dateObj : new Date();
@@ -1604,24 +2257,17 @@
       }
 
       /**
-       * Parses a YYYY-MM-DD string into a Date anchored at local noon (12:00:00)
-       * so DST changes or late-night offsets never shift the calendar day.
+       * Parses a YYYY-MM-DD key at local noon (12:00:00) to avoid DST / timezone shifts.
        */
       function parseLocalDateKey(dateKey) {
         if (typeof dateKey !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {
           const now = new Date();
-          return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0, 0);
+          return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
         }
-        const parts = dateKey.split('-');
-        const year = parseInt(parts[0], 10);
-        const month = parseInt(parts[1], 10);
-        const day = parseInt(parts[2], 10);
-        return new Date(year, month - 1, day, 12, 0, 0, 0);
+        const [y, m, d] = dateKey.split('-').map(n => parseInt(n, 10));
+        return new Date(y, m - 1, d, 12, 0, 0);
       }
 
-      /**
-       * Shifts a local date key by deltaDays using local noon arithmetic.
-       */
       function shiftLocalDateKey(dateKey, deltaDays) {
         const dt = parseLocalDateKey(dateKey);
         dt.setDate(dt.getDate() + deltaDays);
@@ -1636,14 +2282,41 @@
         return shiftLocalDateKey(getTodayKey(), -1);
       }
 
-      /**
-       * Returns [sundayKey, saturdayKey] for the local calendar week containing dateKey.
-       */
+      function getCurrentMonthKey() {
+        return getTodayKey().slice(0, 7);
+      }
+
+      function parseMonthKey(monthKey) {
+        if (typeof monthKey !== 'string' || !/^\d{4}-\d{2}$/.test(monthKey)) {
+          const now = new Date();
+          return { year: now.getFullYear(), monthIndex: now.getMonth() };
+        }
+        const [y, m] = monthKey.split('-').map(n => parseInt(n, 10));
+        return { year: y, monthIndex: m - 1 };
+      }
+
+      function shiftMonthKey(monthKey, deltaMonths) {
+        const { year, monthIndex } = parseMonthKey(monthKey);
+        const dt = new Date(year, monthIndex + deltaMonths, 15, 12, 0, 0);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function getDaysInMonthKey(monthKey) {
+        const { year, monthIndex } = parseMonthKey(monthKey);
+        return new Date(year, monthIndex + 1, 0).getDate();
+      }
+
+      function formatMonthTitle(monthKey) {
+        const { year, monthIndex } = parseMonthKey(monthKey);
+        const dt = new Date(year, monthIndex, 15, 12, 0, 0);
+        return dt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      }
+
       function getLocalWeekBounds(dateKey) {
         const dt = parseLocalDateKey(dateKey);
-        const dayOfWeek = dt.getDay(); // 0 = Sun .. 6 = Sat
-        const start = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - dayOfWeek, 12, 0, 0, 0);
-        const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6, 12, 0, 0, 0);
+        const dow = dt.getDay(); // 0 = Sun .. 6 = Sat
+        const start = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - dow, 12, 0, 0);
+        const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6, 12, 0, 0);
         return [toLocalDateKey(start), toLocalDateKey(end)];
       }
 
@@ -1654,6 +2327,11 @@
         return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
       }
 
+      function formatShortDate(dateKey) {
+        const dt = parseLocalDateKey(dateKey);
+        return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      }
+
       function formatLocalTime(timestamp) {
         const dt = new Date(timestamp);
         if (isNaN(dt.getTime())) return '';
@@ -1661,13 +2339,18 @@
       }
 
       /* ===================================================================
-         2. CURRENCY PARSING & FORMATTING
+         3. NUMERIC SANITIZATION, FORMATTING & ESCAPING
          =================================================================== */
 
-      function parseAmount(raw) {
+      /**
+       * Parses decimal currency strings cleanly for iOS decimal keyboards.
+       * Rejects 0, negative, NaN, or malformed values.
+       */
+      function parsePositiveAmount(raw) {
         if (raw === null || raw === undefined) return null;
         let cleaned = String(raw).trim().replace(/[$\s]/g, '');
         if (!cleaned) return null;
+
         if (cleaned.includes(',') && !cleaned.includes('.')) {
           if (/^\d+,\d{1,2}$/.test(cleaned)) {
             cleaned = cleaned.replace(',', '.');
@@ -1677,15 +2360,31 @@
         } else {
           cleaned = cleaned.replace(/,/g, '');
         }
+
+        if (!/^\d*\.?\d+$/.test(cleaned)) return null;
         const num = Number(cleaned);
-        if (!Number.isFinite(num) || num <= 0) return null;
+        if (!Number.isFinite(num) || num <= 0 || num > 99999999) return null;
         return Math.round(num * 100) / 100;
       }
 
       function formatCurrency(val) {
         const num = Number(val) || 0;
-        const abs = Math.abs(num).toFixed(2);
-        return (num < 0 ? '-$' : '$') + abs;
+        const absStr = Math.abs(num).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        return (num < 0 ? '-$' : '$') + absStr;
+      }
+
+      function formatCompactCurrency(val) {
+        const num = Number(val) || 0;
+        const abs = Math.abs(num);
+        const hasCents = Math.abs(abs - Math.round(abs)) > 0.001;
+        const formatted = abs.toLocaleString('en-US', {
+          minimumFractionDigits: hasCents ? 2 : 0,
+          maximumFractionDigits: hasCents ? 2 : 0
+        });
+        return (num < 0 ? '-$' : '$') + formatted;
       }
 
       function escapeHtml(str) {
@@ -1697,89 +2396,165 @@
           .replace(/'/g, '&#39;');
       }
 
+      /**
+       * Computes color tokens for progress thresholds:
+       * green (<60%) -> indigo (60-84%) -> amber (85-100%) -> red (>100%)
+       */
+      function getThresholdStyle(pctUsed) {
+        if (pctUsed > 100) {
+          return {
+            bar: 'var(--ios-red)',
+            bg: 'var(--ios-red-soft)',
+            fg: 'var(--ios-red)',
+            status: 'Over budget'
+          };
+        }
+        if (pctUsed >= 85) {
+          return {
+            bar: 'var(--ios-amber)',
+            bg: 'var(--ios-amber-soft)',
+            fg: 'var(--ios-amber)',
+            status: pctUsed >= 100 ? 'At limit' : 'Nearing limit'
+          };
+        }
+        if (pctUsed >= 60) {
+          return {
+            bar: 'var(--ios-indigo)',
+            bg: 'var(--ios-indigo-soft)',
+            fg: 'var(--ios-indigo)',
+            status: 'Steady pace'
+          };
+        }
+        return {
+          bar: 'var(--ios-green)',
+          bg: 'var(--ios-green-soft)',
+          fg: 'var(--ios-green)',
+          status: 'On track'
+        };
+      }
+
       /* ===================================================================
-         3. APPLICATION STATE & BULLETPROOF STORAGE ENGINE
+         4. APPLICATION STATE & STORAGE ENGINE (WITH v3/v2 MIGRATION)
          =================================================================== */
 
       const state = {
         dailyBudget: DEFAULT_DAILY_BUDGET,
+        monthlyBudget: DEFAULT_MONTHLY_BUDGET,
         theme: 'dark',
         expenses: [],
+
+        // Ephemeral UI State
+        activeView: 'daily', // 'daily' | 'monthly'
         selectedDateKey: getTodayKey(),
+        selectedMonthKey: getCurrentMonthKey(),
         selectedCategory: 'food',
+        monthlyActivityMode: 'days', // 'days' | 'all'
+        expandedDays: {}, // map of dateKey -> true
+
+        // Inline Editing / Deleting States
+        isEditingDailyLimit: false,
+        isEditingMonthlyLimit: false,
+        inlineEditId: null,
+        inlineEditCategory: 'food',
+        inlineEditError: '',
+        inlineDeleteId: null,
+
+        // Storage Diagnostic
         storageAvailable: true,
-        isEditingBudget: false,
-        budgetCancelPending: false,
-        editingExpenseId: null,
-        editModalCategory: 'food'
+        migratedFrom: null
       };
 
-      function testLocalStorage() {
+      function probeLocalStorage() {
         try {
-          window.localStorage.setItem(STORAGE_TEST_KEY, '1');
-          const readBack = window.localStorage.getItem(STORAGE_TEST_KEY);
-          window.localStorage.removeItem(STORAGE_TEST_KEY);
-          return readBack === '1';
+          window.localStorage.setItem(STORAGE_PROBE_KEY, 'ok');
+          const val = window.localStorage.getItem(STORAGE_PROBE_KEY);
+          window.localStorage.removeItem(STORAGE_PROBE_KEY);
+          return val === 'ok';
         } catch (err) {
           return false;
         }
       }
 
+      function sanitizeLoadedPayload(parsed) {
+        if (!parsed || typeof parsed !== 'object') return;
+
+        if (typeof parsed.dailyBudget === 'number' && Number.isFinite(parsed.dailyBudget) && parsed.dailyBudget > 0) {
+          state.dailyBudget = Math.round(parsed.dailyBudget * 100) / 100;
+        }
+
+        if (typeof parsed.monthlyBudget === 'number' && Number.isFinite(parsed.monthlyBudget) && parsed.monthlyBudget > 0) {
+          state.monthlyBudget = Math.round(parsed.monthlyBudget * 100) / 100;
+        }
+
+        if (parsed.theme === 'light' || parsed.theme === 'dark') {
+          state.theme = parsed.theme;
+        }
+
+        if (Array.isArray(parsed.expenses)) {
+          state.expenses = parsed.expenses
+            .filter(item =>
+              item &&
+              typeof item.id === 'string' &&
+              typeof item.date === 'string' &&
+              /^\d{4}-\d{2}-\d{2}$/.test(item.date) &&
+              typeof item.amount === 'number' &&
+              Number.isFinite(item.amount) &&
+              item.amount > 0
+            )
+            .map(item => ({
+              id: item.id,
+              date: item.date,
+              amount: Math.round(item.amount * 100) / 100,
+              note: typeof item.note === 'string' ? item.note : '',
+              category: typeof item.category === 'string' ? item.category : 'other',
+              timestamp: typeof item.timestamp === 'number' ? item.timestamp : Date.now()
+            }));
+        }
+      }
+
       function loadState() {
-        state.storageAvailable = testLocalStorage();
+        state.storageAvailable = probeLocalStorage();
         if (!state.storageAvailable) {
           return;
         }
 
         try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return;
-
-          const parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== 'object') return;
-
-          if (typeof parsed.dailyBudget === 'number' && Number.isFinite(parsed.dailyBudget) && parsed.dailyBudget > 0) {
-            state.dailyBudget = Math.round(parsed.dailyBudget * 100) / 100;
+          const rawV4 = window.localStorage.getItem(STORAGE_KEY_V4);
+          if (rawV4) {
+            sanitizeLoadedPayload(JSON.parse(rawV4));
+            return;
           }
 
-          if (parsed.theme === 'light' || parsed.theme === 'dark') {
-            state.theme = parsed.theme;
+          // Automatic migration from v3 or v2 if v4 does not yet exist
+          const rawV3 = window.localStorage.getItem(STORAGE_KEY_V3);
+          if (rawV3) {
+            sanitizeLoadedPayload(JSON.parse(rawV3));
+            state.migratedFrom = 'v3';
+            persistState();
+            return;
           }
 
-          if (Array.isArray(parsed.expenses)) {
-            state.expenses = parsed.expenses
-              .filter(item =>
-                item &&
-                typeof item.id === 'string' &&
-                typeof item.date === 'string' &&
-                /^\d{4}-\d{2}-\d{2}$/.test(item.date) &&
-                typeof item.amount === 'number' &&
-                Number.isFinite(item.amount) &&
-                item.amount > 0
-              )
-              .map(item => ({
-                id: item.id,
-                date: item.date,
-                amount: Math.round(item.amount * 100) / 100,
-                note: typeof item.note === 'string' ? item.note : '',
-                category: typeof item.category === 'string' ? item.category : 'other',
-                timestamp: typeof item.timestamp === 'number' ? item.timestamp : Date.now()
-              }));
+          const rawV2 = window.localStorage.getItem(STORAGE_KEY_V2);
+          if (rawV2) {
+            sanitizeLoadedPayload(JSON.parse(rawV2));
+            state.migratedFrom = 'v2';
+            persistState();
           }
         } catch (err) {
-          console.error('DailyPulse: Failed to parse saved state:', err);
+          console.error('DailyPulse v4: Failed loading state:', err);
         }
       }
 
       function persistState() {
         const payload = {
           dailyBudget: state.dailyBudget,
+          monthlyBudget: state.monthlyBudget,
           theme: state.theme,
           expenses: state.expenses
         };
 
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          window.localStorage.setItem(STORAGE_KEY_V4, JSON.stringify(payload));
           if (!state.storageAvailable) {
             state.storageAvailable = true;
             renderStorageDiagnostics();
@@ -1793,82 +2568,132 @@
       }
 
       /* ===================================================================
-         4. DOM ELEMENT REFERENCES (Verified 1:1 with HTML)
+         5. DOM ELEMENT REFERENCES
          =================================================================== */
 
       const els = {
         themeColorMeta: document.getElementById('theme-color-meta'),
-        iosClock: document.getElementById('ios-clock'),
-        storageWarningBanner: document.getElementById('storage-warning-banner'),
-        dismissStorageWarning: document.getElementById('dismiss-storage-warning'),
-
         exportCsvBtn: document.getElementById('export-csv-btn'),
-        infoBtn: document.getElementById('info-btn'),
         themeToggleBtn: document.getElementById('theme-toggle-btn'),
         iconSun: document.getElementById('icon-sun'),
         iconMoon: document.getElementById('icon-moon'),
+        infoBtn: document.getElementById('info-btn'),
 
+        tabDailyBtn: document.getElementById('tab-daily-btn'),
+        tabMonthlyBtn: document.getElementById('tab-monthly-btn'),
+        dailyView: document.getElementById('daily-view'),
+        monthlyView: document.getElementById('monthly-view'),
+
+        storageWarningBanner: document.getElementById('storage-warning-banner'),
+        dismissStorageWarning: document.getElementById('dismiss-storage-warning'),
+
+        // Daily View Controls
         datePrevBtn: document.getElementById('date-prev-btn'),
         dateNextBtn: document.getElementById('date-next-btn'),
-        dateYesterdayBtn: document.getElementById('date-yesterday-btn'),
         dateTodayBtn: document.getElementById('date-today-btn'),
+        dateYesterdayBtn: document.getElementById('date-yesterday-btn'),
         datePickerWrapper: document.getElementById('date-picker-wrapper'),
         datePickerText: document.getElementById('date-picker-text'),
         customDateInput: document.getElementById('custom-date-input'),
 
         heroDateBadge: document.getElementById('hero-date-badge'),
-        editBudgetBtn: document.getElementById('edit-budget-btn'),
+        editDailyLimitBtn: document.getElementById('edit-daily-limit-btn'),
         dailyLimitDisplay: document.getElementById('daily-limit-display'),
-        editBudgetBox: document.getElementById('edit-budget-box'),
+        dailyLimitEditor: document.getElementById('daily-limit-editor'),
         dailyLimitInput: document.getElementById('daily-limit-input'),
-        saveBudgetBtn: document.getElementById('save-budget-btn'),
-        cancelBudgetBtn: document.getElementById('cancel-budget-btn'),
+        saveDailyLimitBtn: document.getElementById('save-daily-limit-btn'),
+        cancelDailyLimitBtn: document.getElementById('cancel-daily-limit-btn'),
+        matchMonthlyDivDaysBtn: document.getElementById('match-monthly-div-days-btn'),
+        matchMonthlyDivLabel: document.getElementById('match-monthly-div-label'),
+        dailyLimitError: document.getElementById('daily-limit-error'),
 
-        remainingLabel: document.getElementById('remaining-label'),
-        remainingAmount: document.getElementById('remaining-amount'),
-        percentageBadge: document.getElementById('percentage-badge'),
-        budgetProgressBar: document.getElementById('budget-progress-bar'),
-        totalSpentDisplay: document.getElementById('total-spent-display'),
-        statusMessage: document.getElementById('status-message'),
-        stripDayTotal: document.getElementById('strip-day-total'),
-        stripWeekTotal: document.getElementById('strip-week-total'),
-        stripMonthTotal: document.getElementById('strip-month-total'),
+        dailyRemainingLabel: document.getElementById('daily-remaining-label'),
+        dailyRemainingAmount: document.getElementById('daily-remaining-amount'),
+        dailyPctBadge: document.getElementById('daily-pct-badge'),
+        dailyProgressBar: document.getElementById('daily-progress-bar'),
+        dailySpentDisplay: document.getElementById('daily-spent-display'),
+        dailyStatusText: document.getElementById('daily-status-text'),
 
-        expenseAmount: document.getElementById('expense-amount'),
+        dailyStripWeek: document.getElementById('daily-strip-week'),
+        dailyJumpMonthlySpent: document.getElementById('daily-jump-monthly-spent'),
+        dailyJumpMonthlyLeft: document.getElementById('daily-jump-monthly-left'),
+        dailyStripMonthSpent: document.getElementById('daily-strip-month-spent'),
+        dailyStripMonthBar: document.getElementById('daily-strip-month-bar'),
+        dailyStripMonthLeft: document.getElementById('daily-strip-month-left'),
+        dailyStripMonthLimit: document.getElementById('daily-strip-month-limit'),
+
+        entryTargetDate: document.getElementById('entry-target-date'),
+        expenseAmountInput: document.getElementById('expense-amount-input'),
         clearAmountBtn: document.getElementById('clear-amount-btn'),
-        expenseNote: document.getElementById('expense-note'),
-        categoryPills: document.getElementById('category-pills'),
-        addExpenseBtn: document.getElementById('add-expense-btn'),
+        expenseNoteInput: document.getElementById('expense-note-input'),
+        entryCategoryPills: document.getElementById('entry-category-pills'),
+        saveExpenseBtn: document.getElementById('save-expense-btn'),
+        addExpenseError: document.getElementById('add-expense-error'),
 
-        txCountBadge: document.getElementById('tx-count-badge'),
-        feedDateSubtitle: document.getElementById('feed-date-subtitle'),
-        expenseList: document.getElementById('expense-list'),
-        emptyState: document.getElementById('empty-state'),
+        dailyTxCount: document.getElementById('daily-tx-count'),
+        dailyFeedDateLabel: document.getElementById('daily-feed-date-label'),
+        dailyExpenseList: document.getElementById('daily-expense-list'),
+        dailyEmptyState: document.getElementById('daily-empty-state'),
 
+        // Monthly View Controls
+        monthPrevBtn: document.getElementById('month-prev-btn'),
+        monthNextBtn: document.getElementById('month-next-btn'),
+        monthNavTitle: document.getElementById('month-nav-title'),
+        monthThisBtn: document.getElementById('month-this-btn'),
+
+        monthlyHeroBadge: document.getElementById('monthly-hero-badge'),
+        editMonthlyLimitBtn: document.getElementById('edit-monthly-limit-btn'),
+        monthlyLimitDisplay: document.getElementById('monthly-limit-display'),
+        monthlyLimitEditor: document.getElementById('monthly-limit-editor'),
+        monthlyLimitInput: document.getElementById('monthly-limit-input'),
+        saveMonthlyLimitBtn: document.getElementById('save-monthly-limit-btn'),
+        cancelMonthlyLimitBtn: document.getElementById('cancel-monthly-limit-btn'),
+        matchDailyTimesDaysBtn: document.getElementById('match-daily-times-days-btn'),
+        matchDailyTimesLabel: document.getElementById('match-daily-times-label'),
+        monthlyLimitError: document.getElementById('monthly-limit-error'),
+
+        monthlyRemainingLabel: document.getElementById('monthly-remaining-label'),
+        monthlyRemainingAmount: document.getElementById('monthly-remaining-amount'),
+        monthlyPctBadge: document.getElementById('monthly-pct-badge'),
+        monthlyProgressBar: document.getElementById('monthly-progress-bar'),
+        monthlySpentDisplay: document.getElementById('monthly-spent-display'),
+        monthlyStatusText: document.getElementById('monthly-status-text'),
+
+        monthlyStatAvg: document.getElementById('monthly-stat-avg'),
+        monthlyStatAvgSub: document.getElementById('monthly-stat-avg-sub'),
+        monthlyStatPace: document.getElementById('monthly-stat-pace'),
+        monthlyStatPaceSub: document.getElementById('monthly-stat-pace-sub'),
+        monthlyStatUnder: document.getElementById('monthly-stat-under'),
+
+        breakdownMonthLabel: document.getElementById('breakdown-month-label'),
+        categoryBreakdownList: document.getElementById('category-breakdown-list'),
+        breakdownEmptyState: document.getElementById('breakdown-empty-state'),
+
+        monthlyModeDaysBtn: document.getElementById('monthly-mode-days-btn'),
+        monthlyModeAllBtn: document.getElementById('monthly-mode-all-btn'),
+        monthlyActivityContainer: document.getElementById('monthly-activity-container'),
+        monthlyActivityEmpty: document.getElementById('monthly-activity-empty'),
+
+        // Toast & Info Modal
         toast: document.getElementById('toast'),
         toastIcon: document.getElementById('toast-icon'),
         toastMessage: document.getElementById('toast-message'),
 
-        infoSheetBackdrop: document.getElementById('info-sheet-backdrop'),
-        closeInfoSheet: document.getElementById('close-info-sheet'),
+        infoModalBackdrop: document.getElementById('info-modal-backdrop'),
+        closeInfoModal: document.getElementById('close-info-modal'),
         storageStatusDot: document.getElementById('storage-status-dot'),
-        storageStatusLabel: document.getElementById('storage-status-label'),
+        storageStatusBadge: document.getElementById('storage-status-badge'),
         storageStatusDesc: document.getElementById('storage-status-desc'),
-        sheetExportCsvBtn: document.getElementById('sheet-export-csv-btn'),
-        sheetStorageCount: document.getElementById('sheet-storage-count'),
-
-        editModalBackdrop: document.getElementById('edit-modal-backdrop'),
-        closeEditModal: document.getElementById('close-edit-modal'),
-        editAmountInput: document.getElementById('edit-amount-input'),
-        editNoteInput: document.getElementById('edit-note-input'),
-        editDateInput: document.getElementById('edit-date-input'),
-        editCategoryPills: document.getElementById('edit-category-pills'),
-        saveEditBtn: document.getElementById('save-edit-btn'),
-        cancelEditBtn: document.getElementById('cancel-edit-btn')
+        modalExpenseCount: document.getElementById('modal-expense-count'),
+        modalExportCsvBtn: document.getElementById('modal-export-csv-btn'),
+        clearAllTriggerBtn: document.getElementById('clear-all-trigger-btn'),
+        clearAllConfirmBar: document.getElementById('clear-all-confirm-bar'),
+        clearAllConfirmBtn: document.getElementById('clear-all-confirm-btn'),
+        clearAllCancelBtn: document.getElementById('clear-all-cancel-btn')
       };
 
       /* ===================================================================
-         5. THEME & TOAST HELPERS
+         6. THEME, TOAST & STORAGE DIAGNOSTICS
          =================================================================== */
 
       function applyTheme() {
@@ -1892,7 +2717,6 @@
           els.toastIcon.textContent = '✓';
           els.toastIcon.style.color = '#30D158';
         }
-
         els.toast.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
@@ -1900,182 +2724,125 @@
         }, 2300);
       }
 
-      function updateDesktopClock() {
-        if (!els.iosClock) return;
-        const now = new Date();
-        els.iosClock.textContent = now.toLocaleTimeString('en-US', {
-          hour: 'numeric',
-          minute: '2-digit',
-          hour12: false
-        });
-      }
-
-      /* ===================================================================
-         6. RENDERERS
-         =================================================================== */
-
       function renderStorageDiagnostics() {
         if (state.storageAvailable) {
           els.storageWarningBanner.classList.add('hidden');
           els.storageStatusDot.classList.remove('blocked');
-          els.storageStatusLabel.textContent = 'Saved Locally';
-          els.storageStatusDesc.textContent = 'Daily limit and expenses are persisted in on-device storage.';
+          els.storageStatusBadge.textContent = 'Saved Locally (OK)';
+          els.storageStatusDesc.textContent = 'Your daily limit, monthly limit, and expenses stay privately on this device.';
         } else {
           els.storageWarningBanner.classList.remove('hidden');
           els.storageStatusDot.classList.add('blocked');
-          els.storageStatusLabel.textContent = 'Storage Blocked';
-          els.storageStatusDesc.textContent = 'Private Browsing or cookie settings are blocking storage. Data stays in memory until closed.';
+          els.storageStatusBadge.textContent = 'Storage Blocked';
+          els.storageStatusDesc.textContent = 'Private Browsing or cookie settings are blocking storage. App works in memory until closed.';
         }
-        const count = state.expenses.length;
-        els.sheetStorageCount.textContent = `${count} ${count === 1 ? 'entry' : 'entries'}`;
+        const total = state.expenses.length;
+        els.modalExpenseCount.textContent = `${total} ${total === 1 ? 'expense' : 'expenses'}`;
       }
 
-      function renderDateNav() {
-        const today = getTodayKey();
-        const yesterday = getYesterdayKey();
+      /* ===================================================================
+         7. SHARED TRANSACTION ROW RENDERER (WITH INLINE EDIT & DELETE)
+         =================================================================== */
 
-        els.dateTodayBtn.classList.toggle('active', state.selectedDateKey === today);
-        els.dateYesterdayBtn.classList.toggle('active', state.selectedDateKey === yesterday);
-
-        const isCustom = state.selectedDateKey !== today && state.selectedDateKey !== yesterday;
-        els.datePickerWrapper.classList.toggle('active', isCustom);
-        els.datePickerText.textContent = isCustom ? formatDisplayDate(state.selectedDateKey) : 'Pick';
-        els.customDateInput.value = state.selectedDateKey;
-      }
-
-      function renderHeroCard() {
-        const displayDate = formatDisplayDate(state.selectedDateKey);
-        els.heroDateBadge.textContent = displayDate;
-        els.dailyLimitDisplay.textContent = formatCurrency(state.dailyBudget);
-
-        const dayTotal = state.expenses
-          .filter(e => e.date === state.selectedDateKey)
-          .reduce((sum, e) => sum + e.amount, 0);
-
-        const [weekStart, weekEnd] = getLocalWeekBounds(state.selectedDateKey);
-        const weekTotal = state.expenses
-          .filter(e => e.date >= weekStart && e.date <= weekEnd)
-          .reduce((sum, e) => sum + e.amount, 0);
-
-        const monthPrefix = state.selectedDateKey.slice(0, 7);
-        const monthTotal = state.expenses
-          .filter(e => e.date.startsWith(monthPrefix))
-          .reduce((sum, e) => sum + e.amount, 0);
-
-        const remaining = Math.round((state.dailyBudget - dayTotal) * 100) / 100;
-        const pctUsed = state.dailyBudget > 0 ? (dayTotal / state.dailyBudget) * 100 : 0;
-        const roundedPct = Math.round(pctUsed);
-
-        els.totalSpentDisplay.textContent = formatCurrency(dayTotal);
-        els.stripDayTotal.textContent = formatCurrency(dayTotal);
-        els.stripWeekTotal.textContent = formatCurrency(weekTotal);
-        els.stripMonthTotal.textContent = formatCurrency(monthTotal);
-
-        if (remaining < 0) {
-          const overAmount = Math.abs(remaining);
-          els.remainingLabel.textContent = displayDate;
-          els.remainingAmount.textContent = `Over Budget by ${formatCurrency(overAmount)}`;
-          els.remainingAmount.classList.add('over-budget');
-        } else {
-          els.remainingLabel.textContent = `Remaining ${displayDate}`;
-          els.remainingAmount.textContent = formatCurrency(remaining);
-          els.remainingAmount.classList.remove('over-budget');
-        }
-
-        // Progress bar thresholds: <60% green, 60-84% indigo, 85-99% amber, >=100% red
-        const barWidth = Math.min(100, Math.max(0, pctUsed));
-        els.budgetProgressBar.style.width = `${barWidth}%`;
-
-        let barColor, badgeBg, badgeFg, statusText;
-        if (pctUsed >= 100) {
-          barColor = 'var(--ios-red)';
-          badgeBg = 'var(--ios-red-soft)';
-          badgeFg = 'var(--ios-red)';
-          statusText = remaining < 0 ? `Over by ${formatCurrency(Math.abs(remaining))}` : 'Limit reached';
-        } else if (pctUsed >= 85) {
-          barColor = 'var(--ios-amber)';
-          badgeBg = 'var(--ios-amber-soft)';
-          badgeFg = 'var(--ios-amber)';
-          statusText = 'Nearing limit';
-        } else if (pctUsed >= 60) {
-          barColor = 'var(--ios-indigo)';
-          badgeBg = 'var(--ios-indigo-soft)';
-          badgeFg = 'var(--ios-indigo)';
-          statusText = 'Steady pace';
-        } else {
-          barColor = 'var(--ios-green)';
-          badgeBg = 'var(--ios-green-soft)';
-          badgeFg = 'var(--ios-green)';
-          statusText = 'On track';
-        }
-
-        els.budgetProgressBar.style.backgroundColor = barColor;
-        els.percentageBadge.style.backgroundColor = badgeBg;
-        els.percentageBadge.style.color = badgeFg;
-        els.percentageBadge.textContent = `${roundedPct}% used`;
-        els.statusMessage.style.color = badgeFg;
-        els.statusMessage.textContent = statusText;
-      }
-
-      function renderCategoryPills(container, activeId) {
-        container.innerHTML = CATEGORIES.map(cat => {
-          const isActive = cat.id === activeId;
+      function buildCategoryPillsHtml(activeCatId, attrName) {
+        return CATEGORIES.map(cat => {
+          const isActive = cat.id === activeCatId;
           return `
             <button
               type="button"
               class="cat-pill ${isActive ? 'active' : ''}"
-              data-category="${cat.id}"
+              ${attrName}="${cat.id}"
               role="radio"
               aria-checked="${isActive}"
             >
-              <span>${cat.icon}</span>
+              ${cat.svg}
               <span>${cat.label}</span>
             </button>
           `;
         }).join('');
       }
 
-      function renderExpenseList() {
-        const dayExpenses = state.expenses
-          .filter(e => e.date === state.selectedDateKey)
-          .sort((a, b) => b.timestamp - a.timestamp);
+      function buildTransactionCardHtml(item, options) {
+        const opts = options || {};
+        const cat = getCategoryById(item.category);
+        const title = escapeHtml(item.note || cat.label);
+        const timeStr = formatLocalTime(item.timestamp);
+        const metaParts = [cat.label];
+        if (opts.showDate) metaParts.push(formatShortDate(item.date));
+        if (timeStr) metaParts.push(timeStr);
 
-        els.txCountBadge.textContent = `(${dayExpenses.length})`;
-        els.feedDateSubtitle.textContent = formatDisplayDate(state.selectedDateKey);
-        const count = state.expenses.length;
-        els.sheetStorageCount.textContent = `${count} ${count === 1 ? 'entry' : 'entries'}`;
+        const isEditing = state.inlineEditId === item.id;
+        const isDeleting = state.inlineDeleteId === item.id;
 
-        if (dayExpenses.length === 0) {
-          els.expenseList.innerHTML = '';
-          els.emptyState.classList.remove('hidden');
-          return;
+        let extraPanelHtml = '';
+
+        if (isEditing) {
+          extraPanelHtml = `
+            <div class="inline-edit-box" data-inline-edit-panel="${item.id}">
+              <div class="inline-edit-row">
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  class="inline-input tabular-nums"
+                  data-edit-field="amount"
+                  value="${item.amount.toFixed(2)}"
+                  placeholder="0.00"
+                  aria-label="Edit amount"
+                />
+                <input
+                  type="text"
+                  maxlength="64"
+                  autocomplete="off"
+                  class="inline-input"
+                  data-edit-field="note"
+                  value="${escapeHtml(item.note || '')}"
+                  placeholder="Note / Description"
+                  aria-label="Edit note"
+                />
+              </div>
+              <div class="category-grid" data-edit-cat-group="${item.id}">
+                ${buildCategoryPillsHtml(state.inlineEditCategory, 'data-edit-cat')}
+              </div>
+              ${state.inlineEditError ? `<p class="inline-error">${escapeHtml(state.inlineEditError)}</p>` : ''}
+              <div class="inline-edit-actions">
+                <button type="button" class="btn-cancel-sm" data-cancel-inline-edit="${item.id}">Cancel</button>
+                <button type="button" class="btn-save-sm" data-save-inline-edit="${item.id}">Save</button>
+              </div>
+            </div>
+          `;
+        } else if (isDeleting) {
+          extraPanelHtml = `
+            <div class="inline-confirm-bar">
+              <span class="inline-confirm-text">Delete this expense?</span>
+              <div class="inline-confirm-actions">
+                <button type="button" class="btn-danger-sm" data-confirm-delete="${item.id}">Confirm</button>
+                <button type="button" class="btn-ghost-sm" data-cancel-delete="${item.id}">Cancel</button>
+              </div>
+            </div>
+          `;
         }
 
-        els.emptyState.classList.add('hidden');
-        els.expenseList.innerHTML = dayExpenses.map(item => {
-          const cat = CATEGORIES.find(c => c.id === item.category) || CATEGORIES[CATEGORIES.length - 1];
-          const title = escapeHtml(item.note || cat.label);
-          const timeStr = formatLocalTime(item.timestamp);
-
-          return `
-            <div class="tx-row">
+        return `
+          <div class="tx-card ${opts.nested ? 'nested' : ''}">
+            <div class="tx-main-row">
               <div class="tx-left">
-                <div class="tx-icon" style="background:${cat.bg};color:${cat.fg};" aria-hidden="true">${cat.icon}</div>
+                <div class="tx-icon" style="background:${cat.bg};color:${cat.color};">${cat.svg}</div>
                 <div class="tx-info">
                   <p class="tx-title">${title}</p>
-                  <p class="tx-meta">${cat.label}${timeStr ? ' • ' + timeStr : ''}</p>
+                  <p class="tx-meta">${escapeHtml(metaParts.join(' • '))}</p>
                 </div>
               </div>
               <div class="tx-right">
                 <span class="tx-amount tabular-nums">-${formatCurrency(item.amount)}</span>
-                <button type="button" class="tx-action-btn edit" data-edit-id="${item.id}" title="Edit Expense" aria-label="Edit Expense">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <button type="button" class="tx-action-btn edit" data-start-edit="${item.id}" title="Edit Expense" aria-label="Edit Expense">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 20h9"/>
                     <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
                   </svg>
                 </button>
-                <button type="button" class="tx-action-btn delete" data-delete-id="${item.id}" title="Delete Expense" aria-label="Delete Expense">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <button type="button" class="tx-action-btn delete" data-start-delete="${item.id}" title="Delete Expense" aria-label="Delete Expense">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="3 6 5 6 21 6"/>
                     <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
                     <path d="M10 11v6"/>
@@ -2084,75 +2851,451 @@
                 </button>
               </div>
             </div>
+            ${extraPanelHtml}
+          </div>
+        `;
+      }
+
+      /* ===================================================================
+         8. RENDERERS — DAILY VIEW
+         =================================================================== */
+
+      function renderViewSwitch() {
+        const isDaily = state.activeView === 'daily';
+        els.tabDailyBtn.classList.toggle('active', isDaily);
+        els.tabDailyBtn.setAttribute('aria-selected', String(isDaily));
+        els.tabMonthlyBtn.classList.toggle('active', !isDaily);
+        els.tabMonthlyBtn.setAttribute('aria-selected', String(!isDaily));
+        els.dailyView.classList.toggle('hidden', !isDaily);
+        els.monthlyView.classList.toggle('hidden', isDaily);
+      }
+
+      function renderDailyDateNav() {
+        const today = getTodayKey();
+        const yesterday = getYesterdayKey();
+        const isToday = state.selectedDateKey === today;
+        const isYesterday = state.selectedDateKey === yesterday;
+        const isCustom = !isToday && !isYesterday;
+
+        els.dateTodayBtn.classList.toggle('active', isToday);
+        els.dateYesterdayBtn.classList.toggle('active', isYesterday);
+        els.datePickerWrapper.classList.toggle('active', isCustom);
+        els.datePickerText.textContent = isCustom ? formatShortDate(state.selectedDateKey) : 'Custom';
+        els.customDateInput.value = state.selectedDateKey;
+      }
+
+      function renderDailyHero() {
+        const displayDate = formatDisplayDate(state.selectedDateKey);
+        const monthKey = state.selectedDateKey.slice(0, 7);
+        const daysInThisMonth = getDaysInMonthKey(monthKey);
+
+        els.heroDateBadge.textContent = displayDate;
+        els.entryTargetDate.textContent = displayDate;
+        els.dailyLimitDisplay.textContent = formatCurrency(state.dailyBudget);
+        els.matchMonthlyDivLabel.textContent = `Match Monthly ÷ ${daysInThisMonth}`;
+
+        const daySpent = state.expenses
+          .filter(e => e.date === state.selectedDateKey)
+          .reduce((sum, e) => sum + e.amount, 0);
+
+        const [weekStart, weekEnd] = getLocalWeekBounds(state.selectedDateKey);
+        const weekSpent = state.expenses
+          .filter(e => e.date >= weekStart && e.date <= weekEnd)
+          .reduce((sum, e) => sum + e.amount, 0);
+
+        const monthSpent = state.expenses
+          .filter(e => e.date.startsWith(monthKey))
+          .reduce((sum, e) => sum + e.amount, 0);
+
+        // Daily calculations
+        const dailyRemaining = Math.round((state.dailyBudget - daySpent) * 100) / 100;
+        const dailyPct = state.dailyBudget > 0 ? (daySpent / state.dailyBudget) * 100 : 0;
+        const dailyStyle = getThresholdStyle(dailyPct);
+
+        els.dailySpentDisplay.textContent = formatCurrency(daySpent);
+        els.dailyProgressBar.style.width = `${Math.min(100, Math.max(0, dailyPct))}%`;
+        els.dailyProgressBar.style.backgroundColor = dailyStyle.bar;
+        els.dailyPctBadge.style.backgroundColor = dailyStyle.bg;
+        els.dailyPctBadge.style.color = dailyStyle.fg;
+        els.dailyPctBadge.textContent = `${Math.round(dailyPct)}% used`;
+        els.dailyStatusText.style.color = dailyStyle.fg;
+        els.dailyStatusText.textContent = dailyRemaining < 0
+          ? `Over by ${formatCurrency(Math.abs(dailyRemaining))}`
+          : dailyStyle.status;
+
+        if (dailyRemaining < 0) {
+          els.dailyRemainingLabel.textContent = `Over Budget (${displayDate})`;
+          els.dailyRemainingAmount.textContent = `-${formatCurrency(Math.abs(dailyRemaining))}`;
+          els.dailyRemainingAmount.classList.add('over-budget');
+        } else {
+          els.dailyRemainingLabel.textContent = `Remaining ${displayDate}`;
+          els.dailyRemainingAmount.textContent = formatCurrency(dailyRemaining);
+          els.dailyRemainingAmount.classList.remove('over-budget');
+        }
+
+        // Integrated Summary Strip (Week + Month vs Limit + Month Left)
+        const monthRemaining = Math.round((state.monthlyBudget - monthSpent) * 100) / 100;
+        const monthPct = state.monthlyBudget > 0 ? (monthSpent / state.monthlyBudget) * 100 : 0;
+        const monthStyle = getThresholdStyle(monthPct);
+
+        els.dailyStripWeek.textContent = formatCurrency(weekSpent);
+        els.dailyStripMonthSpent.textContent = formatCurrency(monthSpent);
+        els.dailyStripMonthBar.style.width = `${Math.min(100, Math.max(0, monthPct))}%`;
+        els.dailyStripMonthBar.style.backgroundColor = monthStyle.bar;
+
+        if (monthRemaining < 0) {
+          els.dailyStripMonthLeft.textContent = `-${formatCurrency(Math.abs(monthRemaining))}`;
+          els.dailyStripMonthLeft.style.color = 'var(--ios-red)';
+          els.dailyStripMonthLimit.textContent = 'over monthly';
+        } else {
+          els.dailyStripMonthLeft.textContent = formatCurrency(monthRemaining);
+          els.dailyStripMonthLeft.style.color = 'var(--text-primary)';
+          els.dailyStripMonthLimit.textContent = `of ${formatCompactCurrency(state.monthlyBudget)}`;
+        }
+      }
+
+      function renderEntryCategories() {
+        els.entryCategoryPills.innerHTML = buildCategoryPillsHtml(state.selectedCategory, 'data-entry-cat');
+      }
+
+      function renderDailyExpenses() {
+        const dayExpenses = state.expenses
+          .filter(e => e.date === state.selectedDateKey)
+          .sort((a, b) => b.timestamp - a.timestamp);
+
+        els.dailyTxCount.textContent = `(${dayExpenses.length})`;
+        els.dailyFeedDateLabel.textContent = formatDisplayDate(state.selectedDateKey);
+
+        if (dayExpenses.length === 0) {
+          els.dailyExpenseList.innerHTML = '';
+          els.dailyEmptyState.classList.remove('hidden');
+          return;
+        }
+
+        els.dailyEmptyState.classList.add('hidden');
+        els.dailyExpenseList.innerHTML = dayExpenses
+          .map(item => buildTransactionCardHtml(item, { nested: false, showDate: false }))
+          .join('');
+      }
+
+      /* ===================================================================
+         9. RENDERERS — MONTHLY VIEW
+         =================================================================== */
+
+      function renderMonthlyView() {
+        const monthKey = state.selectedMonthKey;
+        const monthTitle = formatMonthTitle(monthKey);
+        const currentMonthKey = getCurrentMonthKey();
+        const totalDaysInMonth = getDaysInMonthKey(monthKey);
+
+        els.monthNavTitle.textContent = monthTitle;
+        els.monthlyHeroBadge.textContent = monthTitle;
+        els.breakdownMonthLabel.textContent = monthTitle;
+        els.monthThisBtn.classList.toggle('hidden', monthKey === currentMonthKey);
+        els.monthlyLimitDisplay.textContent = formatCurrency(state.monthlyBudget);
+        els.matchDailyTimesLabel.textContent = `Match Daily × ${totalDaysInMonth}`;
+
+        const monthExpenses = state.expenses
+          .filter(e => e.date.startsWith(monthKey))
+          .sort((a, b) => {
+            if (a.date !== b.date) return b.date.localeCompare(a.date);
+            return b.timestamp - a.timestamp;
+          });
+
+        const monthSpent = monthExpenses.reduce((sum, e) => sum + e.amount, 0);
+        const monthRemaining = Math.round((state.monthlyBudget - monthSpent) * 100) / 100;
+        const monthPct = state.monthlyBudget > 0 ? (monthSpent / state.monthlyBudget) * 100 : 0;
+        const monthStyle = getThresholdStyle(monthPct);
+
+        els.monthlySpentDisplay.textContent = formatCurrency(monthSpent);
+        els.monthlyProgressBar.style.width = `${Math.min(100, Math.max(0, monthPct))}%`;
+        els.monthlyProgressBar.style.backgroundColor = monthStyle.bar;
+        els.monthlyPctBadge.style.backgroundColor = monthStyle.bg;
+        els.monthlyPctBadge.style.color = monthStyle.fg;
+        els.monthlyPctBadge.textContent = `${Math.round(monthPct)}% used`;
+        els.monthlyStatusText.style.color = monthStyle.fg;
+        els.monthlyStatusText.textContent = monthRemaining < 0
+          ? `Over by ${formatCurrency(Math.abs(monthRemaining))}`
+          : monthStyle.status;
+
+        if (monthRemaining < 0) {
+          els.monthlyRemainingLabel.textContent = `Over Monthly Budget`;
+          els.monthlyRemainingAmount.textContent = `-${formatCurrency(Math.abs(monthRemaining))}`;
+          els.monthlyRemainingAmount.classList.add('over-budget');
+        } else {
+          els.monthlyRemainingLabel.textContent = `Monthly Remaining`;
+          els.monthlyRemainingAmount.textContent = formatCurrency(monthRemaining);
+          els.monthlyRemainingAmount.classList.remove('over-budget');
+        }
+
+        // Group expenses by day for pacing stats and daily totals
+        const dayMap = {};
+        monthExpenses.forEach(item => {
+          if (!dayMap[item.date]) {
+            dayMap[item.date] = { date: item.date, total: 0, items: [] };
+          }
+          dayMap[item.date].total = Math.round((dayMap[item.date].total + item.amount) * 100) / 100;
+          dayMap[item.date].items.push(item);
+        });
+        const activeDays = Object.values(dayMap).sort((a, b) => b.date.localeCompare(a.date));
+
+        // 1) Daily Avg
+        const todayDate = new Date();
+        let avgDenom = totalDaysInMonth;
+        let avgSub = `${totalDaysInMonth} days`;
+
+        if (monthKey === currentMonthKey) {
+          avgDenom = Math.max(1, todayDate.getDate());
+          avgSub = `day ${avgDenom} of ${totalDaysInMonth}`;
+        } else if (monthKey > currentMonthKey) {
+          avgDenom = Math.max(1, activeDays.length);
+          avgSub = activeDays.length > 0 ? `${activeDays.length} active` : 'upcoming';
+        }
+        const dailyAvg = monthSpent / avgDenom;
+        els.monthlyStatAvg.textContent = formatCurrency(dailyAvg);
+        els.monthlyStatAvgSub.textContent = avgSub;
+
+        // 2) Safe Daily Pace
+        if (monthKey === currentMonthKey) {
+          const daysLeftInclusive = Math.max(1, totalDaysInMonth - todayDate.getDate() + 1);
+          const safePace = monthRemaining > 0 ? monthRemaining / daysLeftInclusive : 0;
+          els.monthlyStatPace.textContent = formatCurrency(safePace);
+          els.monthlyStatPace.style.color = monthRemaining < 0 ? 'var(--ios-red)' : 'var(--text-primary)';
+          els.monthlyStatPaceSub.textContent = `${daysLeftInclusive}d left`;
+        } else if (monthKey < currentMonthKey) {
+          const diffVsDaily = state.dailyBudget - dailyAvg;
+          els.monthlyStatPace.textContent = formatCurrency(state.dailyBudget);
+          els.monthlyStatPace.style.color = 'var(--text-primary)';
+          els.monthlyStatPaceSub.textContent = diffVsDaily >= 0
+            ? `${formatCompactCurrency(diffVsDaily)}/d under`
+            : `${formatCompactCurrency(Math.abs(diffVsDaily))}/d over`;
+        } else {
+          const plannedPace = monthRemaining > 0 ? monthRemaining / totalDaysInMonth : 0;
+          els.monthlyStatPace.textContent = formatCurrency(plannedPace);
+          els.monthlyStatPace.style.color = 'var(--text-primary)';
+          els.monthlyStatPaceSub.textContent = `across ${totalDaysInMonth}d`;
+        }
+
+        // 3) Days Under Limit
+        const underCount = activeDays.filter(d => d.total <= state.dailyBudget + 0.0001).length;
+        els.monthlyStatUnder.textContent = `${underCount} / ${activeDays.length}`;
+
+        // Render Category Breakdown
+        renderCategoryBreakdown(monthExpenses, monthSpent);
+
+        // Render Daily Totals & Monthly Activity
+        renderMonthlyActivity(activeDays, monthExpenses);
+      }
+
+      function renderCategoryBreakdown(monthExpenses, monthSpent) {
+        if (monthExpenses.length === 0 || monthSpent <= 0) {
+          els.categoryBreakdownList.innerHTML = '';
+          els.breakdownEmptyState.classList.remove('hidden');
+          return;
+        }
+
+        els.breakdownEmptyState.classList.add('hidden');
+
+        const totalsByCat = {};
+        monthExpenses.forEach(e => {
+          const key = e.category || 'other';
+          totalsByCat[key] = Math.round(((totalsByCat[key] || 0) + e.amount) * 100) / 100;
+        });
+
+        const ranked = Object.keys(totalsByCat)
+          .map(catId => ({
+            cat: getCategoryById(catId),
+            total: totalsByCat[catId],
+            pct: (totalsByCat[catId] / monthSpent) * 100
+          }))
+          .sort((a, b) => b.total - a.total);
+
+        els.categoryBreakdownList.innerHTML = ranked.map(row => `
+          <div class="breakdown-row">
+            <div class="breakdown-top">
+              <div class="breakdown-cat">
+                <span class="breakdown-cat-icon" style="background:${row.cat.bg};color:${row.cat.color};">${row.cat.svg}</span>
+                <span>${row.cat.label}</span>
+              </div>
+              <div class="breakdown-values tabular-nums">
+                <span class="breakdown-pct">${Math.round(row.pct)}%</span>
+                <span class="breakdown-amt">${formatCurrency(row.total)}</span>
+              </div>
+            </div>
+            <div class="breakdown-track">
+              <div class="breakdown-fill" style="width:${Math.max(2, Math.min(100, row.pct))}%;background:${row.cat.color};"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderMonthlyActivity(activeDays, monthExpenses) {
+        const isByDay = state.monthlyActivityMode === 'days';
+        els.monthlyModeDaysBtn.classList.toggle('active', isByDay);
+        els.monthlyModeAllBtn.classList.toggle('active', !isByDay);
+
+        if (monthExpenses.length === 0) {
+          els.monthlyActivityContainer.innerHTML = '';
+          els.monthlyActivityEmpty.classList.remove('hidden');
+          return;
+        }
+
+        els.monthlyActivityEmpty.classList.add('hidden');
+
+        if (!isByDay) {
+          els.monthlyActivityContainer.innerHTML = monthExpenses
+            .map(item => buildTransactionCardHtml(item, { nested: false, showDate: true }))
+            .join('');
+          return;
+        }
+
+        els.monthlyActivityContainer.innerHTML = activeDays.map(group => {
+          const isOver = group.total > state.dailyBudget + 0.0001;
+          const isExpanded = Boolean(state.expandedDays[group.date]) ||
+            group.items.some(i => i.id === state.inlineEditId || i.id === state.inlineDeleteId);
+          const countLabel = `${group.items.length} ${group.items.length === 1 ? 'item' : 'items'}`;
+
+          const drawerHtml = isExpanded
+            ? `<div class="day-tx-drawer">${group.items.map(item => buildTransactionCardHtml(item, { nested: true, showDate: false })).join('')}</div>`
+            : '';
+
+          return `
+            <div class="day-group-card">
+              <div class="day-group-header">
+                <button type="button" class="day-jump-btn" data-jump-day="${group.date}" title="Open this day in Daily view">
+                  <span class="day-jump-title">
+                    <span>${escapeHtml(formatDisplayDate(group.date))}</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--ios-blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  </span>
+                  <span class="day-jump-sub">${countLabel} • Tap date to open Daily</span>
+                </button>
+                <div class="day-group-right">
+                  <span class="day-status-pill ${isOver ? 'over' : 'under'}">${isOver ? 'Over' : 'Under'}</span>
+                  <span class="day-total-amt tabular-nums">${formatCurrency(group.total)}</span>
+                  <button type="button" class="expand-day-btn ${isExpanded ? 'expanded' : ''}" data-toggle-day="${group.date}" aria-label="Toggle day transactions">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              ${drawerHtml}
+            </div>
           `;
         }).join('');
       }
 
       function renderAll() {
         applyTheme();
-        renderDateNav();
-        renderHeroCard();
-        renderCategoryPills(els.categoryPills, state.selectedCategory);
-        renderExpenseList();
+        renderStorageDiagnostics();
+        renderViewSwitch();
+        renderDailyDateNav();
+        renderDailyHero();
+        renderEntryCategories();
+        renderDailyExpenses();
+        renderMonthlyView();
       }
 
       /* ===================================================================
-         7. ACTIONS (Budget Editing, Adding, Editing, Deleting, Exporting)
+         10. ACTIONS & BUSINESS LOGIC
          =================================================================== */
 
-      function openBudgetEditor() {
-        state.isEditingBudget = true;
-        state.budgetCancelPending = false;
-        els.editBudgetBtn.classList.add('hidden');
-        els.editBudgetBox.classList.remove('hidden');
+      function switchView(viewName, syncMonthFromDaily) {
+        state.activeView = viewName === 'monthly' ? 'monthly' : 'daily';
+        if (state.activeView === 'monthly' && syncMonthFromDaily) {
+          state.selectedMonthKey = state.selectedDateKey.slice(0, 7);
+        }
+        closeDailyLimitEditor();
+        closeMonthlyLimitEditor();
+        renderAll();
+      }
+
+      // Daily Limit Inline Editor
+      function openDailyLimitEditor() {
+        state.isEditingDailyLimit = true;
+        els.dailyLimitError.textContent = '';
+        els.dailyLimitError.classList.add('hidden');
         els.dailyLimitInput.value = state.dailyBudget.toFixed(2);
+        els.dailyLimitEditor.classList.remove('hidden');
         els.dailyLimitInput.focus();
         els.dailyLimitInput.select();
       }
 
-      function closeBudgetEditor() {
-        state.isEditingBudget = false;
-        state.budgetCancelPending = false;
-        els.editBudgetBox.classList.add('hidden');
-        els.editBudgetBtn.classList.remove('hidden');
+      function closeDailyLimitEditor() {
+        state.isEditingDailyLimit = false;
+        els.dailyLimitError.textContent = '';
+        els.dailyLimitError.classList.add('hidden');
+        els.dailyLimitEditor.classList.add('hidden');
       }
 
-      function commitBudgetEdit(fromBlur) {
-        if (!state.isEditingBudget) return;
-        const parsed = parseAmount(els.dailyLimitInput.value);
-        if (parsed !== null) {
-          if (parsed !== state.dailyBudget) {
-            state.dailyBudget = parsed;
-            persistState();
-            showToast(`Daily limit set to ${formatCurrency(state.dailyBudget)}`);
-          }
-          closeBudgetEditor();
-          renderHeroCard();
-        } else {
-          if (fromBlur) {
-            closeBudgetEditor();
-            renderHeroCard();
-          } else {
-            showToast('Enter a valid positive limit', 'warning');
-            els.dailyLimitInput.focus();
-          }
-        }
-      }
-
-      function handleAddExpense() {
-        const parsed = parseAmount(els.expenseAmount.value);
+      function saveDailyLimit() {
+        const parsed = parsePositiveAmount(els.dailyLimitInput.value);
         if (parsed === null) {
-          showToast('Enter a valid amount', 'warning');
-          els.expenseAmount.focus();
+          els.dailyLimitError.textContent = 'Enter a valid amount greater than $0.';
+          els.dailyLimitError.classList.remove('hidden');
+          els.dailyLimitInput.focus();
+          return;
+        }
+        state.dailyBudget = parsed;
+        persistState();
+        closeDailyLimitEditor();
+        renderAll();
+        showToast(`Daily limit set to ${formatCurrency(parsed)}`);
+      }
+
+      // Monthly Limit Inline Editor
+      function openMonthlyLimitEditor() {
+        state.isEditingMonthlyLimit = true;
+        els.monthlyLimitError.textContent = '';
+        els.monthlyLimitError.classList.add('hidden');
+        els.monthlyLimitInput.value = state.monthlyBudget.toFixed(2);
+        els.monthlyLimitEditor.classList.remove('hidden');
+        els.monthlyLimitInput.focus();
+        els.monthlyLimitInput.select();
+      }
+
+      function closeMonthlyLimitEditor() {
+        state.isEditingMonthlyLimit = false;
+        els.monthlyLimitError.textContent = '';
+        els.monthlyLimitError.classList.add('hidden');
+        els.monthlyLimitEditor.classList.add('hidden');
+      }
+
+      function saveMonthlyLimit() {
+        const parsed = parsePositiveAmount(els.monthlyLimitInput.value);
+        if (parsed === null) {
+          els.monthlyLimitError.textContent = 'Enter a valid amount greater than $0.';
+          els.monthlyLimitError.classList.remove('hidden');
+          els.monthlyLimitInput.focus();
+          return;
+        }
+        state.monthlyBudget = parsed;
+        persistState();
+        closeMonthlyLimitEditor();
+        renderAll();
+        showToast(`Monthly limit set to ${formatCurrency(parsed)}`);
+      }
+
+      // Add Expense
+      function handleSaveExpense() {
+        const parsed = parsePositiveAmount(els.expenseAmountInput.value);
+        if (parsed === null) {
+          els.addExpenseError.textContent = 'Please enter a valid dollar amount greater than $0.00.';
+          els.addExpenseError.classList.remove('hidden');
+          els.expenseAmountInput.focus();
           return;
         }
 
-        const note = els.expenseNote.value.trim();
+        els.addExpenseError.textContent = '';
+        els.addExpenseError.classList.add('hidden');
+
         const entry = {
           id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
           date: state.selectedDateKey,
           amount: parsed,
-          note: note,
+          note: els.expenseNoteInput.value.trim(),
           category: state.selectedCategory,
           timestamp: Date.now()
         };
@@ -2160,111 +3303,121 @@
         state.expenses.push(entry);
         persistState();
 
-        // Clear entry fields without touching state.dailyBudget
-        els.expenseAmount.value = '';
-        els.expenseNote.value = '';
+        // Reset input fields without touching dailyBudget or monthlyBudget
+        els.expenseAmountInput.value = '';
+        els.expenseNoteInput.value = '';
         els.clearAmountBtn.classList.add('hidden');
 
-        renderHeroCard();
-        renderExpenseList();
-        showToast(`Added ${formatCurrency(parsed)}`);
+        renderAll();
+        showToast(`Saved ${formatCurrency(parsed)}`);
       }
 
-      function openEditModal(expenseId) {
-        const target = state.expenses.find(e => e.id === expenseId);
-        if (!target) return;
-
-        state.editingExpenseId = target.id;
-        state.editModalCategory = target.category || 'other';
-        els.editAmountInput.value = target.amount.toFixed(2);
-        els.editNoteInput.value = target.note || '';
-        els.editDateInput.value = target.date;
-        renderCategoryPills(els.editCategoryPills, state.editModalCategory);
-        els.editModalBackdrop.classList.remove('hidden');
+      // Inline Edit & Delete Handlers (shared across Daily & Monthly feeds)
+      function startInlineEdit(id) {
+        const item = state.expenses.find(e => e.id === id);
+        if (!item) return;
+        state.inlineDeleteId = null;
+        state.inlineEditId = id;
+        state.inlineEditCategory = item.category || 'other';
+        state.inlineEditError = '';
+        renderAll();
       }
 
-      function closeEditModal() {
-        state.editingExpenseId = null;
-        els.editModalBackdrop.classList.add('hidden');
+      function cancelInlineEdit() {
+        state.inlineEditId = null;
+        state.inlineEditError = '';
+        renderAll();
       }
 
-      function saveEditModal() {
-        if (!state.editingExpenseId) return;
-        const parsed = parseAmount(els.editAmountInput.value);
-        if (parsed === null) {
-          showToast('Enter a valid amount', 'warning');
-          els.editAmountInput.focus();
-          return;
-        }
-
-        const idx = state.expenses.findIndex(e => e.id === state.editingExpenseId);
+      function commitInlineEdit(id, panelEl) {
+        const idx = state.expenses.findIndex(e => e.id === id);
         if (idx === -1) {
-          closeEditModal();
+          cancelInlineEdit();
           return;
         }
+        const amountInput = panelEl.querySelector('[data-edit-field="amount"]');
+        const noteInput = panelEl.querySelector('[data-edit-field="note"]');
+        const parsed = parsePositiveAmount(amountInput ? amountInput.value : '');
 
-        const nextDate = /^\d{4}-\d{2}-\d{2}$/.test(els.editDateInput.value)
-          ? els.editDateInput.value
-          : state.expenses[idx].date;
+        if (parsed === null) {
+          state.inlineEditError = 'Enter a valid dollar amount greater than $0.';
+          renderAll();
+          return;
+        }
 
         state.expenses[idx] = {
           ...state.expenses[idx],
           amount: parsed,
-          note: els.editNoteInput.value.trim(),
-          date: nextDate,
-          category: state.editModalCategory
+          note: noteInput ? noteInput.value.trim() : state.expenses[idx].note,
+          category: state.inlineEditCategory
         };
 
+        state.inlineEditId = null;
+        state.inlineEditError = '';
         persistState();
-        closeEditModal();
-        renderHeroCard();
-        renderExpenseList();
+        renderAll();
         showToast('Expense updated');
       }
 
-      function deleteExpense(expenseId) {
-        const beforeCount = state.expenses.length;
-        state.expenses = state.expenses.filter(e => e.id !== expenseId);
-        if (state.expenses.length === beforeCount) return;
+      function startInlineDelete(id) {
+        state.inlineEditId = null;
+        state.inlineEditError = '';
+        state.inlineDeleteId = id;
+        renderAll();
+      }
 
+      function cancelInlineDelete() {
+        state.inlineDeleteId = null;
+        renderAll();
+      }
+
+      function confirmInlineDelete(id) {
+        state.expenses = state.expenses.filter(e => e.id !== id);
+        state.inlineDeleteId = null;
         persistState();
-        renderHeroCard();
-        renderExpenseList();
+        renderAll();
         showToast('Expense deleted', 'danger');
       }
 
-      function exportCsv() {
+      // CSV Export (Date, Month, Category, Note, Amount)
+      function csvEscape(value) {
+        const s = String(value === null || value === undefined ? '' : value);
+        if (/[",\n\r]/.test(s)) {
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }
+
+      function handleExportCsv() {
         if (state.expenses.length === 0) {
-          showToast('No expenses to export', 'warning');
+          showToast('No expenses to export yet', 'warning');
           return;
         }
 
-        const headers = ['Date', 'Time', 'Category', 'Note', 'Amount'];
+        const headers = ['Date', 'Month', 'Category', 'Note', 'Amount'];
         const sorted = [...state.expenses].sort((a, b) => {
           if (a.date !== b.date) return a.date.localeCompare(b.date);
           return a.timestamp - b.timestamp;
         });
 
         const rows = sorted.map(e => {
-          const cat = CATEGORIES.find(c => c.id === e.category);
-          const catLabel = cat ? cat.label : e.category;
-          const timeStr = formatLocalTime(e.timestamp);
-          const cleanNote = `"${String(e.note || '').replace(/"/g, '""')}"`;
+          const cat = getCategoryById(e.category);
+          const monthKey = e.date.slice(0, 7);
           return [
-            e.date,
-            `"${timeStr}"`,
-            `"${catLabel}"`,
-            cleanNote,
-            e.amount.toFixed(2)
+            csvEscape(e.date),
+            csvEscape(monthKey),
+            csvEscape(cat.label),
+            csvEscape(e.note || ''),
+            csvEscape(e.amount.toFixed(2))
           ].join(',');
         });
 
-        const csv = [headers.join(','), ...rows].join('\n');
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const csvString = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `DailyPulse_${getTodayKey()}.csv`;
+        link.download = `DailyPulse_v4_${getTodayKey()}.csv`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -2273,246 +3426,359 @@
         showToast('CSV exported');
       }
 
+      // Clear All Data (Safe two-step inline confirmation)
+      function handleClearAllData() {
+        state.dailyBudget = DEFAULT_DAILY_BUDGET;
+        state.monthlyBudget = DEFAULT_MONTHLY_BUDGET;
+        state.expenses = [];
+        state.inlineEditId = null;
+        state.inlineDeleteId = null;
+        state.expandedDays = {};
+        persistState();
+
+        els.clearAllConfirmBar.classList.add('hidden');
+        els.clearAllTriggerBtn.classList.remove('hidden');
+        els.infoModalBackdrop.classList.add('hidden');
+
+        renderAll();
+        showToast('All data cleared', 'danger');
+      }
+
       /* ===================================================================
-         8. EVENT LISTENERS (All Wrapped in try/catch)
+         11. EVENT BINDING (ALL WRAPPED IN try/catch)
          =================================================================== */
 
-      function safeListener(el, eventName, handler) {
+      function safeOn(el, eventName, fn) {
         if (!el) return;
         el.addEventListener(eventName, function (event) {
           try {
-            handler(event);
+            fn(event);
           } catch (err) {
-            console.error(`DailyPulse error in ${eventName}:`, err);
+            console.error(`DailyPulse v4 error (${eventName}):`, err);
           }
         });
       }
 
+      function handleFeedClick(event) {
+        const startEditBtn = event.target.closest('[data-start-edit]');
+        if (startEditBtn) {
+          startInlineEdit(startEditBtn.getAttribute('data-start-edit'));
+          return;
+        }
+
+        const cancelEditBtn = event.target.closest('[data-cancel-inline-edit]');
+        if (cancelEditBtn) {
+          cancelInlineEdit();
+          return;
+        }
+
+        const saveEditBtn = event.target.closest('[data-save-inline-edit]');
+        if (saveEditBtn) {
+          const id = saveEditBtn.getAttribute('data-save-inline-edit');
+          const panel = saveEditBtn.closest('[data-inline-edit-panel]');
+          if (panel) commitInlineEdit(id, panel);
+          return;
+        }
+
+        const editCatPill = event.target.closest('[data-edit-cat]');
+        if (editCatPill) {
+          state.inlineEditCategory = editCatPill.getAttribute('data-edit-cat');
+          const group = editCatPill.closest('[data-edit-cat-group]');
+          if (group) {
+            group.querySelectorAll('[data-edit-cat]').forEach(btn => {
+              const match = btn.getAttribute('data-edit-cat') === state.inlineEditCategory;
+              btn.classList.toggle('active', match);
+              btn.setAttribute('aria-checked', String(match));
+            });
+          }
+          return;
+        }
+
+        const startDeleteBtn = event.target.closest('[data-start-delete]');
+        if (startDeleteBtn) {
+          startInlineDelete(startDeleteBtn.getAttribute('data-start-delete'));
+          return;
+        }
+
+        const cancelDeleteBtn = event.target.closest('[data-cancel-delete]');
+        if (cancelDeleteBtn) {
+          cancelInlineDelete();
+          return;
+        }
+
+        const confirmDeleteBtn = event.target.closest('[data-confirm-delete]');
+        if (confirmDeleteBtn) {
+          confirmInlineDelete(confirmDeleteBtn.getAttribute('data-confirm-delete'));
+          return;
+        }
+
+        const jumpDayBtn = event.target.closest('[data-jump-day]');
+        if (jumpDayBtn) {
+          const dayKey = jumpDayBtn.getAttribute('data-jump-day');
+          if (dayKey && /^\d{4}-\d{2}-\d{2}$/.test(dayKey)) {
+            state.selectedDateKey = dayKey;
+            switchView('daily', false);
+          }
+          return;
+        }
+
+        const toggleDayBtn = event.target.closest('[data-toggle-day]');
+        if (toggleDayBtn) {
+          const dayKey = toggleDayBtn.getAttribute('data-toggle-day');
+          if (dayKey) {
+            state.expandedDays[dayKey] = !state.expandedDays[dayKey];
+            renderMonthlyView();
+          }
+        }
+      }
+
+      function handleFeedKeydown(event) {
+        const panel = event.target.closest('[data-inline-edit-panel]');
+        if (!panel) return;
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          commitInlineEdit(panel.getAttribute('data-inline-edit-panel'), panel);
+        } else if (event.key === 'Escape') {
+          event.preventDefault();
+          cancelInlineEdit();
+        }
+      }
+
       function bindEvents() {
-        // Theme Toggle
-        safeListener(els.themeToggleBtn, 'click', () => {
+        // Header actions
+        safeOn(els.themeToggleBtn, 'click', () => {
           state.theme = state.theme === 'dark' ? 'light' : 'dark';
           applyTheme();
           persistState();
         });
 
-        // Storage Warning Dismiss
-        safeListener(els.dismissStorageWarning, 'click', () => {
+        safeOn(els.exportCsvBtn, 'click', handleExportCsv);
+        safeOn(els.modalExportCsvBtn, 'click', () => {
+          handleExportCsv();
+          els.infoModalBackdrop.classList.add('hidden');
+        });
+
+        safeOn(els.dismissStorageWarning, 'click', () => {
           els.storageWarningBanner.classList.add('hidden');
         });
 
-        // Date Navigation
-        safeListener(els.datePrevBtn, 'click', () => {
+        // Top Mode Switcher
+        safeOn(els.tabDailyBtn, 'click', () => switchView('daily', false));
+        safeOn(els.tabMonthlyBtn, 'click', () => switchView('monthly', true));
+
+        // Daily Date Navigation
+        safeOn(els.datePrevBtn, 'click', () => {
           state.selectedDateKey = shiftLocalDateKey(state.selectedDateKey, -1);
-          renderDateNav();
-          renderHeroCard();
-          renderExpenseList();
+          renderAll();
         });
 
-        safeListener(els.dateNextBtn, 'click', () => {
+        safeOn(els.dateNextBtn, 'click', () => {
           state.selectedDateKey = shiftLocalDateKey(state.selectedDateKey, 1);
-          renderDateNav();
-          renderHeroCard();
-          renderExpenseList();
+          renderAll();
         });
 
-        safeListener(els.dateTodayBtn, 'click', () => {
+        safeOn(els.dateTodayBtn, 'click', () => {
           state.selectedDateKey = getTodayKey();
-          renderDateNav();
-          renderHeroCard();
-          renderExpenseList();
+          renderAll();
         });
 
-        safeListener(els.dateYesterdayBtn, 'click', () => {
+        safeOn(els.dateYesterdayBtn, 'click', () => {
           state.selectedDateKey = getYesterdayKey();
-          renderDateNav();
-          renderHeroCard();
-          renderExpenseList();
+          renderAll();
         });
 
-        safeListener(els.customDateInput, 'change', (e) => {
+        safeOn(els.customDateInput, 'change', (e) => {
           const val = e.target.value;
           if (val && /^\d{4}-\d{2}-\d{2}$/.test(val)) {
             state.selectedDateKey = val;
-            renderDateNav();
-            renderHeroCard();
-            renderExpenseList();
+            renderAll();
           }
         });
 
-        // Inline Daily Budget Editor
-        safeListener(els.editBudgetBtn, 'click', openBudgetEditor);
-
-        // Prevent blur from committing when user taps Cancel or Save directly
-        safeListener(els.cancelBudgetBtn, 'mousedown', (e) => {
-          e.preventDefault();
-          state.budgetCancelPending = true;
+        // Daily Limit Inline Editor (NO blur auto-save/reset!)
+        safeOn(els.editDailyLimitBtn, 'click', () => {
+          if (state.isEditingDailyLimit) {
+            closeDailyLimitEditor();
+          } else {
+            openDailyLimitEditor();
+          }
         });
-        safeListener(els.cancelBudgetBtn, 'touchstart', () => {
-          state.budgetCancelPending = true;
-        });
-        safeListener(els.cancelBudgetBtn, 'click', () => {
-          closeBudgetEditor();
-        });
-
-        safeListener(els.saveBudgetBtn, 'mousedown', (e) => {
-          e.preventDefault();
-        });
-        safeListener(els.saveBudgetBtn, 'click', () => {
-          commitBudgetEdit(false);
-        });
-
-        safeListener(els.dailyLimitInput, 'keydown', (e) => {
+        safeOn(els.saveDailyLimitBtn, 'click', saveDailyLimit);
+        safeOn(els.cancelDailyLimitBtn, 'click', closeDailyLimitEditor);
+        safeOn(els.dailyLimitInput, 'keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
-            commitBudgetEdit(false);
+            saveDailyLimit();
           } else if (e.key === 'Escape') {
             e.preventDefault();
-            closeBudgetEditor();
+            closeDailyLimitEditor();
           }
         });
-
-        safeListener(els.dailyLimitInput, 'blur', () => {
-          setTimeout(() => {
-            if (!state.isEditingBudget) return;
-            if (state.budgetCancelPending) {
-              closeBudgetEditor();
-            } else {
-              commitBudgetEdit(true);
-            }
-          }, 120);
+        safeOn(els.matchMonthlyDivDaysBtn, 'click', () => {
+          const days = getDaysInMonthKey(state.selectedDateKey.slice(0, 7));
+          const computed = Math.round((state.monthlyBudget / days) * 100) / 100;
+          els.dailyLimitInput.value = computed.toFixed(2);
+          els.dailyLimitError.classList.add('hidden');
+          els.dailyLimitInput.focus();
         });
 
-        // Expense Amount & Clear Button
-        safeListener(els.expenseAmount, 'input', () => {
-          const hasText = els.expenseAmount.value.trim().length > 0;
+        // Summary strip jump to Monthly View
+        safeOn(els.dailyJumpMonthlySpent, 'click', () => switchView('monthly', true));
+        safeOn(els.dailyJumpMonthlyLeft, 'click', () => switchView('monthly', true));
+
+        // Quick Add Expense
+        safeOn(els.expenseAmountInput, 'input', () => {
+          const hasText = els.expenseAmountInput.value.trim().length > 0;
           els.clearAmountBtn.classList.toggle('hidden', !hasText);
+          els.addExpenseError.classList.add('hidden');
         });
 
-        safeListener(els.expenseAmount, 'keydown', (e) => {
+        safeOn(els.expenseAmountInput, 'keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
-            handleAddExpense();
+            handleSaveExpense();
           }
         });
 
-        safeListener(els.expenseNote, 'keydown', (e) => {
+        safeOn(els.expenseNoteInput, 'keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
-            handleAddExpense();
+            handleSaveExpense();
           }
         });
 
-        safeListener(els.clearAmountBtn, 'click', () => {
-          els.expenseAmount.value = '';
+        safeOn(els.clearAmountBtn, 'click', () => {
+          els.expenseAmountInput.value = '';
           els.clearAmountBtn.classList.add('hidden');
-          els.expenseAmount.focus();
+          els.addExpenseError.classList.add('hidden');
+          els.expenseAmountInput.focus();
         });
 
-        // Quick-Add Preset Pills (+$5, +$10, +$20, +$50)
         document.querySelectorAll('.preset-btn').forEach(btn => {
-          safeListener(btn, 'click', () => {
+          safeOn(btn, 'click', () => {
             const addVal = Number(btn.getAttribute('data-preset')) || 0;
-            const current = parseAmount(els.expenseAmount.value) || 0;
+            const current = parsePositiveAmount(els.expenseAmountInput.value) || 0;
             const nextVal = Math.round((current + addVal) * 100) / 100;
-            els.expenseAmount.value = nextVal.toFixed(2);
+            els.expenseAmountInput.value = nextVal.toFixed(2);
             els.clearAmountBtn.classList.remove('hidden');
+            els.addExpenseError.classList.add('hidden');
           });
         });
 
-        // Category Selection (Main Entry Card)
-        safeListener(els.categoryPills, 'click', (e) => {
-          const pill = e.target.closest('.cat-pill');
+        safeOn(els.entryCategoryPills, 'click', (e) => {
+          const pill = e.target.closest('[data-entry-cat]');
           if (!pill) return;
-          const catId = pill.getAttribute('data-category');
-          if (catId) {
-            state.selectedCategory = catId;
-            renderCategoryPills(els.categoryPills, state.selectedCategory);
-          }
+          state.selectedCategory = pill.getAttribute('data-entry-cat');
+          renderEntryCategories();
         });
 
-        // Add Expense CTA
-        safeListener(els.addExpenseBtn, 'click', handleAddExpense);
+        safeOn(els.saveExpenseBtn, 'click', handleSaveExpense);
 
-        // Transaction Feed Edit / Delete (Event Delegation)
-        safeListener(els.expenseList, 'click', (e) => {
-          const delBtn = e.target.closest('[data-delete-id]');
-          if (delBtn) {
-            deleteExpense(delBtn.getAttribute('data-delete-id'));
-            return;
-          }
-          const editBtn = e.target.closest('[data-edit-id]');
-          if (editBtn) {
-            openEditModal(editBtn.getAttribute('data-edit-id'));
-          }
+        // Daily Expense List Delegation
+        safeOn(els.dailyExpenseList, 'click', handleFeedClick);
+        safeOn(els.dailyExpenseList, 'keydown', handleFeedKeydown);
+
+        // Monthly Navigation
+        safeOn(els.monthPrevBtn, 'click', () => {
+          state.selectedMonthKey = shiftMonthKey(state.selectedMonthKey, -1);
+          renderMonthlyView();
         });
 
-        // Edit Expense Modal
-        safeListener(els.editCategoryPills, 'click', (e) => {
-          const pill = e.target.closest('.cat-pill');
-          if (!pill) return;
-          const catId = pill.getAttribute('data-category');
-          if (catId) {
-            state.editModalCategory = catId;
-            renderCategoryPills(els.editCategoryPills, state.editModalCategory);
+        safeOn(els.monthNextBtn, 'click', () => {
+          state.selectedMonthKey = shiftMonthKey(state.selectedMonthKey, 1);
+          renderMonthlyView();
+        });
+
+        safeOn(els.monthThisBtn, 'click', () => {
+          state.selectedMonthKey = getCurrentMonthKey();
+          renderMonthlyView();
+        });
+
+        // Monthly Limit Inline Editor (NO blur auto-save/reset!)
+        safeOn(els.editMonthlyLimitBtn, 'click', () => {
+          if (state.isEditingMonthlyLimit) {
+            closeMonthlyLimitEditor();
+          } else {
+            openMonthlyLimitEditor();
           }
         });
-
-        safeListener(els.saveEditBtn, 'click', saveEditModal);
-        safeListener(els.cancelEditBtn, 'click', closeEditModal);
-        safeListener(els.closeEditModal, 'click', closeEditModal);
-        safeListener(els.editModalBackdrop, 'click', (e) => {
-          if (e.target === els.editModalBackdrop) closeEditModal();
-        });
-
-        safeListener(els.editAmountInput, 'keydown', (e) => {
+        safeOn(els.saveMonthlyLimitBtn, 'click', saveMonthlyLimit);
+        safeOn(els.cancelMonthlyLimitBtn, 'click', closeMonthlyLimitEditor);
+        safeOn(els.monthlyLimitInput, 'keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
-            saveEditModal();
-          }
-        });
-        safeListener(els.editNoteInput, 'keydown', (e) => {
-          if (e.key === 'Enter') {
+            saveMonthlyLimit();
+          } else if (e.key === 'Escape') {
             e.preventDefault();
-            saveEditModal();
+            closeMonthlyLimitEditor();
           }
         });
-
-        // CSV Export Buttons
-        safeListener(els.exportCsvBtn, 'click', exportCsv);
-        safeListener(els.sheetExportCsvBtn, 'click', () => {
-          exportCsv();
-          els.infoSheetBackdrop.classList.add('hidden');
+        safeOn(els.matchDailyTimesDaysBtn, 'click', () => {
+          const days = getDaysInMonthKey(state.selectedMonthKey);
+          const computed = Math.round((state.dailyBudget * days) * 100) / 100;
+          els.monthlyLimitInput.value = computed.toFixed(2);
+          els.monthlyLimitError.classList.add('hidden');
+          els.monthlyLimitInput.focus();
         });
 
-        // Info Bottom Sheet (?)
-        safeListener(els.infoBtn, 'click', () => {
+        // Monthly Activity Mode Toggle & Delegation
+        safeOn(els.monthlyModeDaysBtn, 'click', () => {
+          state.monthlyActivityMode = 'days';
+          renderMonthlyView();
+        });
+
+        safeOn(els.monthlyModeAllBtn, 'click', () => {
+          state.monthlyActivityMode = 'all';
+          renderMonthlyView();
+        });
+
+        safeOn(els.monthlyActivityContainer, 'click', handleFeedClick);
+        safeOn(els.monthlyActivityContainer, 'keydown', handleFeedKeydown);
+
+        // Info / Help Modal (?)
+        safeOn(els.infoBtn, 'click', () => {
           renderStorageDiagnostics();
-          els.infoSheetBackdrop.classList.remove('hidden');
+          els.clearAllConfirmBar.classList.add('hidden');
+          els.clearAllTriggerBtn.classList.remove('hidden');
+          els.infoModalBackdrop.classList.remove('hidden');
         });
-        safeListener(els.closeInfoSheet, 'click', () => {
-          els.infoSheetBackdrop.classList.add('hidden');
+
+        safeOn(els.closeInfoModal, 'click', () => {
+          els.infoModalBackdrop.classList.add('hidden');
         });
-        safeListener(els.infoSheetBackdrop, 'click', (e) => {
-          if (e.target === els.infoSheetBackdrop) {
-            els.infoSheetBackdrop.classList.add('hidden');
+
+        safeOn(els.infoModalBackdrop, 'click', (e) => {
+          if (e.target === els.infoModalBackdrop) {
+            els.infoModalBackdrop.classList.add('hidden');
           }
         });
+
+        // Two-Step Inline Clear All Data
+        safeOn(els.clearAllTriggerBtn, 'click', () => {
+          els.clearAllTriggerBtn.classList.add('hidden');
+          els.clearAllConfirmBar.classList.remove('hidden');
+        });
+
+        safeOn(els.clearAllCancelBtn, 'click', () => {
+          els.clearAllConfirmBar.classList.add('hidden');
+          els.clearAllTriggerBtn.classList.remove('hidden');
+        });
+
+        safeOn(els.clearAllConfirmBtn, 'click', handleClearAllData);
       }
 
       /* ===================================================================
-         9. BOOT SEQUENCE
+         12. BOOTSTRAP
          =================================================================== */
-
       try {
         loadState();
         renderAll();
-        renderStorageDiagnostics();
-        updateDesktopClock();
-        setInterval(updateDesktopClock, 15000);
         bindEvents();
+        if (state.migratedFrom) {
+          showToast(`Migrated data from ${state.migratedFrom}`);
+        }
       } catch (err) {
-        console.error('DailyPulse boot error:', err);
+        console.error('DailyPulse v4 boot error:', err);
       }
     })();
   </script>
